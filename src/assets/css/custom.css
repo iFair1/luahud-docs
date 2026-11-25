@@ -14,3 +14,19 @@
 	filter: brightness(0.75);
 }
 
+.sl-link-button.modrinth-download {
+	--modrinth-green: #1bd96a;
+	background-color: var(--modrinth-green);
+	border-color: var(--modrinth-green);
+	color: #101b15;
+}
+
+.sl-link-button.modrinth-download::after {
+	content: '';
+	width: 24px;
+	height: 24px;
+	flex-shrink: 0;
+	background-color: currentColor;
+	mask: url('../modrinth.svg?no-inline') center / contain no-repeat;
+}
+
