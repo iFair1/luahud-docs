@@ -20,7 +20,7 @@ end)
 ```
 This code runs every tick, so our HUD finally updates 20 times a second.
 
-`"tick"` is more than enough for most things. You could also `"render"`, if you want your HUD to update {your fps} times a second rather than 20.
+`"tick"` is more than enough for most things. You could also use `"render"`, if you want your HUD to update {your fps} times a second rather than 20.
 
 ## Read Event Payload
 Some events pass a value as the first argument of the callback. For example, `"item-pickup"` passes an [ItemStack](/api/models/item-stack).

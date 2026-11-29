@@ -33,4 +33,4 @@ These are two independent blocks. They don't care about each other and may overl
 
 You don't need to close one to start  the other, but you can use `lh.section()` to return to defaults.
 
-Continue to [Layout](/style-and-layout/layout)
+Continue to [Layout](/sections/layout)

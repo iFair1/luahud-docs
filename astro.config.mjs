@@ -34,9 +34,9 @@ export default defineConfig({
           ]
         },
         {
-          label: "Style and Layout",
+          label: "Sections",
           items: [
-            { autogenerate: { directory: 'style-and-layout' } }
+            { autogenerate: { directory: 'sections' } }
           ]
 				},
         {

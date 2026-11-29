@@ -15,11 +15,7 @@ lh.draw("Hello, World")
 ```
 ![Hello World text](../../../assets/hello-world.png)
 
-In this code:
-
-`lh` is the global API for LuaHUD. See [API](/api) to explore it.
-
-`draw()` is the function that lets you draw texts on the screen.
+`lh.draw()` is the function that draws text on the screen.
 
 ## Rows
 Let's add another row:
