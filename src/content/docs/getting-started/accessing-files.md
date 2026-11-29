@@ -32,4 +32,4 @@ You should open directly the `luahud` directory in your code editor instead of `
 
 API definitions are under `luahud/api/`, and system scripts are under `luahud/system/`.
 
-Now continue to [About Lua](/lua/about-lua) to learn what actually is lua
+Now continue to [About Lua](/lua/about-lua) to learn what actually is Lua.
