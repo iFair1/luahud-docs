@@ -11,7 +11,7 @@ You need to use **Events** to make your HUDs update or respond to game events.
 
 All events are available at [Events reference](/api/events)
 
-## Listen for an events
+## Listen for an event
 `lh.on(event, callback)` runs the callback each time the event fires:
 ```lua
 lh.on("tick", function()
@@ -41,5 +41,3 @@ lh.setInterval(20, "tick", function()
 end)
 ```
 The first draw happens on the 20th client tick after registration and refreshes every 20 ticks (1 second).
-
-Now continue to [Drawing Lifetime](todo) to understand how LuaHUD actually handles the drawing cycle.

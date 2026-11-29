@@ -87,3 +87,5 @@ There is not an inlineHeight, because that would be strange. But `rowHeight` is 
 By default it's `"auto"` which makes the rowHeight dynamically change with the tallest element in the row. This way, unless a specific element offset is used, elements can never overlap.
 
 But when you make it for example `8` (the default height of text), every row strictly follows the same height. This may feel more familiar from other HUD mods, but `"auto"` is way more useful 99% of the time, unless you want to control everything (then I recommend you to look at [Canvases](todo)).
+
+Now continue to [Theming](/sections/theming) to actually make your HUDs look better.

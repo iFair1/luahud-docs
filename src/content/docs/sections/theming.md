@@ -5,9 +5,9 @@ sidebar:
   order: 30
 ---
 
-This section is called *Theming* instead of *Styling* or *Style*, because every element can have its own style. But this brings a problem:
+This page is called *Theming* instead of *Styling* or *Style*, because every element can have its own style. But this brings a problem:
 
-No one would want to appy the same background color every single time
+No one would want to apply the same background color every single time
 ```lua
 lh.drawln("iFair is a great developer", { backgroundColor = 0 })
 lh.drawln("I like his mod LuaHUD!", { backgroundColor = 0 })
@@ -64,3 +64,5 @@ lh.drawStack(lh.slots.chest, { opacity = 0.5, scale = 1 })
 -- textShadow (shadow) is overwritten. OffsetY is 80+50 = 130)
 lh.drawln("Why does .mdx have a different comment style?", { shadow = false, offsetY = 80 }
 ```
+
+Now continue with [Drawing Lifetime](/sections/drawing-lifetime) to understand how LuaHUD actually handles drawing cycle.
