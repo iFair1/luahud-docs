@@ -15,21 +15,21 @@ To open the mod screen:
 ![LuaHUD Menu. References on top left, buttons on top right, list of profiles in the middle, and "Open Folder" and "Done" buttons on the bottom](../../../assets/menu.png)
 
 :::tip
-Use the mod screen for file operations, otherwise profile settings may reset.
+Use the mod screen to rename, otherwise profile settings may reset.
 :::
 
-Every profile is a `.lua` file under `luahud/profiles/` directory. You can click **Open Folder** on the mod screen to open this directory in your file manager.
+## Config Folder
+Click to **Open Folder** button on the screen, or find the `minecraft/config/luahud/`
 
-Profiles are compiled once, and listen to specific callbacks that they subscribed to until they are disabled.
-
-When you save a profile, it reloads automatically, so you don't need to manually reload every time you make a change.
+**In this folder, there are 3 directories:**
+- `api`: This is where your api definitions are
+- `profiles`:  Your ordinary profiles are here
+- `system`: Here are the special profiles that LuaHUD uses itself. See more about [System Profiles](todo)
 
 ---
 
 :::caution
-You should open directly the `luahud` directory in your code editor instead of `luahud/profiles` or a singular file. Otherwise you **WONT** be able to see API definitions.
+You should open directly the `luahud/` folder in your editor instead of `luahud/profiles/` or a singular profile. Otherwise you won't see the API definitions.
 :::
 
-API definitions are under `luahud/api/`, and system scripts are under `luahud/system/`.
-
-Now continue to [About Lua](/lua/about-lua) to learn what actually is Lua.
+Now continue to [About Lua](/lua/about-lua).
