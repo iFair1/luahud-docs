@@ -1,0 +1,50 @@
+---
+title: Working with Game Data
+description: todo
+sidebar:
+  order: 30
+---
+
+The [API Tree](/api) starts at `lh`.
+
+Most game information is readable under here: `lh.perf.fps`, `lh.player.health`, `lh.pos.biome.name`, and so on.
+
+## Fields
+These are the simplest ones. For example `lh.perf.fps` is a **field**.
+```lua
+local fps = lh.perf.fps
+lh.drawln(fps)
+```
+`lh.perf` is the namespace and `fps` is the field. Getting information is as easy as reading it.
+
+Fields are actually functions in the background. So don't think that they're costless. They are not calculated unless read.
+
+## Models
+An item stack or block is represented by a table-like **model** with named fields.
+```lua
+local stack = lh.slots.mainHand
+if stack.count == 0 then return end
+
+lh.drawln(stack.name .. " x" .. stack.count)
+if stack.breakable then
+    lh.drawln("Durability: " .. stack.damageLeft .. " /" .. stack.maxDamage)
+end
+```
+Model expose their own fields just like `lh`. So `pairs(model)` doesn't necessarily enumerate the fields. You can overwrite the fields, but obviously you can't change the ingame values.
+
+### Input Models
+
+When you read an `ItemStack` from the game, it's guaranteed to have a name. But you don't have to know its name to draw it on the screen. That's why most models have an `Input` version of them like `ItemStackInput`.
+
+For example: `ItemStackInput` has a required `id`, `count` is optional, and `name` is not used.
+
+### Nil Check
+Models may be `nil`. For example if no music is playing nearby, `lh.sound.record` will be nil and Lua will throw an error the second you try to index it.
+```lua
+local record = lh.sound.record
+if record ~= nil then -- Always nil check if the model can be nil
+    lh.drawln(record.name .. " - " .. record.remaining .. "s left")
+end
+```
+
+Continue to [Events](/basics/events) to make these update

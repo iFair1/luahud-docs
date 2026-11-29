@@ -26,6 +26,12 @@ export default defineConfig({
           ]
         },
         {
+          label: "Basics",
+          items: [
+            { autogenerate: { directory: 'basics' } }
+          ]
+				},
+        {
           label: "Guides",
           items: [
             { autogenerate: { directory: 'guides' } }
