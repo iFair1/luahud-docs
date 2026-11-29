@@ -23,8 +23,8 @@
 
 .sl-link-button.modrinth-download::after {
 	content: '';
-	width: 24px;
-	height: 24px;
+	width: 30px;
+	height: 30px;
 	flex-shrink: 0;
 	background-color: currentColor;
 	mask: url('../modrinth.svg?no-inline') center / contain no-repeat;
