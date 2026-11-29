@@ -8,6 +8,7 @@ export default defineConfig({
 	integrations: [
 		starlight({
 			title: 'LuaHUD',
+			logo: { src: './src/assets/logo.png' },
 			favicon: '/favicon.png',
 			customCss: ['/src/assets/css/custom.css'],
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/iFair1/luahud' }],
@@ -30,6 +31,12 @@ export default defineConfig({
           label: "Basics",
           items: [
             { autogenerate: { directory: 'basics' } }
+          ]
+        },
+        {
+          label: "Style and Layout",
+          items: [
+            { autogenerate: { directory: 'style-and-layout' } }
           ]
 				},
         {
