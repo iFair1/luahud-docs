@@ -23,7 +23,8 @@ export default defineConfig({
           label: "Lua",
           items: [
             { autogenerate: { directory: 'lua' } }
-          ]
+          ],
+          collapsed : true
         },
         {
           label: "Basics",
