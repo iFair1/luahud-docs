@@ -30,13 +30,13 @@ lh.drawln("Look at this logo. It's better than {hud}")
 
 And it's not only the `backgroundColor`.
 
-| Option | Type | Default | Whom | How | As |
+| Option | Type | Default | Affects Whom | How | As |
 |-|-|-|-|-|-|
-| backgroundColor | [Color](todo:I-am-going-to-make-this-to-(integer-or-string)-an-alias-with-a-description) | `0x80000000` | every element | inherit | *same* |
+| backgroundColor | [Color](todo:I-am-going-to-make-this-to-(integer-or-string)-an-alias-with-a-description) | `0x80000000` | every element | default | *same* |
 | iconScale | >0 | `1` | Icons | multiplication | scale |
 | opacity | 0-1f | `1` | every element | multiplication | *same* |
 | scale | >0 | `1` | all section | - | - |
-| textShadow | `boolean` | `true` | Text | inherit | shadow
+| textShadow | `boolean` | `true` | Text | default | shadow
 | textScale | >0 | `1` | Text | multiplication | scale |
 | visible | `boolean` | `true` | all section | - | - |
 | offsetX and offsetY (layout) | `number` | `0` | every element | addition | *same* |

@@ -47,4 +47,4 @@ if record ~= nil then -- Always nil check if the model can be nil
 end
 ```
 
-Continue to [Events](/basics/events) to make these update
+Continue to [Elements](/basics/elements) to see other ways of drawing.

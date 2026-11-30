@@ -9,7 +9,7 @@ Text is pretty useful, but also boring.
 
 Everything that you can draw is an **Element**.
 
-Every element draw function get one parameter + options.
+Every element's draw function get one parameter + options.
 
 For example `lh.drawStack(stack, options)` gets [StackOptions](/options/stack-options). Options lets you define *how* you want to draw the element. See [Theming](/sections/theming) for inheritance details.
 
