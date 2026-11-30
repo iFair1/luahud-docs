@@ -19,7 +19,7 @@ end)
 ```
 
 
-But it would be annoying to have a death notification hours after you get your items back.
+But it wouldn't want to have a death notification hours after you get your items back.
 
 To make it disappear after some time, you can use `duration`.
 
@@ -34,7 +34,7 @@ lh.on("death", function(death)
 end)
 ```
 
-Now, it goes away after 60 **seconds** instead of staying forever (and being replaced after the next death).
+Now, it goes away after 60 **seconds** instead of staying forever (or being replaced after the next death).
 
 But what if you die again in 60 seconds? I know that this is not the best example to explain this. Maybe imagine you're making a pickup indicator.
 
@@ -53,4 +53,4 @@ lh.on("death", function(death)
     lh.drawln(string.format("you died at §c%d §a%d §b%d", death.x, death.y, death.z))
 end)
 ```
-Now when this section is drawn, it replaces ***ANY*** section with the same id.
+Now when this section is drawn, it replaces the section with the same id.
