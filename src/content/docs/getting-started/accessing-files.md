@@ -12,7 +12,7 @@ To open the mod screen:
 - Press **H** in-game (the default keybind), or
 - Open LuaHUD through [Mod Menu](https://modrinth.com/mod/modmenu).
 
-![LuaHUD Menu. References on top left, buttons on top right, list of profiles in the middle, and "Open Folder" and "Done" buttons on the bottom](../../../assets/menu.png)
+![LuaHUD Menu. References on top left, buttons on top right, list of profiles in the middle, and "Open Folder" and "Done" buttons on the bottom](@assets/menu.png)
 
 :::tip
 Use the mod screen to rename, otherwise profile settings may reset.

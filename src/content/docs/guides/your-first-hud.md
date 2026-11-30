@@ -14,7 +14,7 @@ Let's draw the classic, `"Hello, World!"`:
 ```lua
 lh.draw("Hello, World")
 ```
-![Result in Minecraft](../../../assets/hello-world.png)
+![Result in Minecraft](@assets/hello-world.png)
 
 ## Rows
 Let's add another row:

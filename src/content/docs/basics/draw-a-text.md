@@ -13,7 +13,7 @@ Let's start with the classic, `"Hello, World!"`:
 ```lua
 lh.draw("Hello, World")
 ```
-![Hello World text](../../../assets/hello-world.png)
+![Hello World text](@assets/hello-world.png)
 
 `lh.draw()` is the function that draws text on the screen.
 

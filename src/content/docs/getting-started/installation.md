@@ -51,6 +51,6 @@ Download versions of these mods that match your Minecraft version, and place the
 * [Fabric API](https://modrinth.com/mod/fabric-api)
 
 * [Mod Menu](https://modrinth.com/mod/modmenu) is optional but recommended for opening mod settings.
-![A Screenshot of mods that is required to use LuaHUD: fabric-api, luahud, modmenu](../../../assets/mods.png)
+![A Screenshot of mods that is required to use LuaHUD: fabric-api, luahud, modmenu](@assets/mods.png)
 
 Launch your game with Fabric Loader. If you see LuaHUD on the mod list, continue to [Accessing Files](/getting-started/accessing-files/)
