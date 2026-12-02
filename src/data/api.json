@@ -36,25 +36,16 @@
           {
             "name": "from",
             "path": "lh.color.from",
-            "description": "Create a Color from an ARGB integer or a 6-digit RGB / 8-digit ARGB hex string.",
+            "description": "Convert a Color to a packed ARGB integer.",
             "kind": "function",
             "parameters": [
               {
                 "name": "value",
-                "description": "ARGB integer or RGB/ARGB hex string, optionally prefixed with #",
+                "description": "Color to convert",
                 "optional": false,
                 "type": {
-                  "kind": "union",
-                  "alternatives": [
-                    {
-                      "kind": "primitive",
-                      "name": "integer"
-                    },
-                    {
-                      "kind": "primitive",
-                      "name": "string"
-                    }
-                  ]
+                  "kind": "reference",
+                  "id": "Color"
                 }
               }
             ],
@@ -87,7 +78,7 @@
           {
             "name": "rgb",
             "path": "lh.color.rgb",
-            "description": "Create a mutable Color from byte channels; omitted alpha is 255.",
+            "description": "Pack byte channels into an ARGB integer; omitted alpha is 255.",
             "kind": "function",
             "parameters": [
               {
@@ -457,16 +448,20 @@
       {
         "name": "drawEntity",
         "path": "lh.drawEntity",
-        "description": "Draw a loaded entity by UUID or a table with a uuid field (including lh.player).",
+        "description": "Draw a default entity model by type ID without spawning it, or draw a loaded entity by UUID.",
         "kind": "function",
         "parameters": [
           {
-            "name": "uuid",
-            "description": "Entity UUID or any table with a string uuid field",
+            "name": "entity",
+            "description": "Entity type ID, UUID, or a table with a string uuid field (including lh.player)",
             "optional": false,
             "type": {
               "kind": "union",
               "alternatives": [
+                {
+                  "kind": "reference",
+                  "id": "EntityTypeId"
+                },
                 {
                   "kind": "primitive",
                   "name": "string"
@@ -763,12 +758,12 @@
       {
         "name": "drawTexture",
         "path": "lh.drawTexture",
-        "description": "Draw a texture by namespaced path.",
+        "description": "Draw a texture from Minecraft resources or the current hudpack.",
         "kind": "function",
         "parameters": [
           {
             "name": "path",
-            "description": "Namespaced texture path",
+            "description": "Namespaced texture path or a path relative to the hudpack assets directory",
             "optional": false,
             "type": {
               "kind": "primitive",
@@ -985,11 +980,8 @@
           }
         ],
         "returnType": {
-          "kind": "optional",
-          "element": {
-            "kind": "reference",
-            "id": "Block"
-          }
+          "kind": "reference",
+          "id": "Block"
         }
       },
       {
@@ -1124,6 +1116,66 @@
             "returnType": {
               "kind": "primitive",
               "name": "boolean"
+            }
+          },
+          {
+            "name": "onPress",
+            "path": "lh.keys.onPress",
+            "description": "Run a callback when the specified input is pressed.",
+            "kind": "function",
+            "parameters": [
+              {
+                "name": "key",
+                "description": "Input ID, such as key.keyboard.k or key.mouse.left",
+                "optional": false,
+                "type": {
+                  "kind": "reference",
+                  "id": "KeyId"
+                }
+              },
+              {
+                "name": "callback",
+                "description": "Callback invoked without arguments",
+                "optional": false,
+                "type": {
+                  "kind": "primitive",
+                  "name": "function"
+                }
+              }
+            ],
+            "returnType": {
+              "kind": "primitive",
+              "name": "nil"
+            }
+          },
+          {
+            "name": "onRelease",
+            "path": "lh.keys.onRelease",
+            "description": "Run a callback when the specified input is released.",
+            "kind": "function",
+            "parameters": [
+              {
+                "name": "key",
+                "description": "Input ID, such as key.keyboard.k or key.mouse.left",
+                "optional": false,
+                "type": {
+                  "kind": "reference",
+                  "id": "KeyId"
+                }
+              },
+              {
+                "name": "callback",
+                "description": "Callback invoked without arguments",
+                "optional": false,
+                "type": {
+                  "kind": "primitive",
+                  "name": "function"
+                }
+              }
+            ],
+            "returnType": {
+              "kind": "primitive",
+              "name": "nil"
             }
           }
         ]
@@ -1491,19 +1543,6 @@
             }
           },
           {
-            "name": "horse",
-            "path": "lh.player.horse",
-            "description": "Currently ridden horse-family animal, or nil",
-            "kind": "property",
-            "type": {
-              "kind": "optional",
-              "element": {
-                "kind": "reference",
-                "id": "Horse"
-              }
-            }
-          },
-          {
             "name": "hunger",
             "path": "lh.player.hunger",
             "description": "",
@@ -1582,6 +1621,19 @@
             "type": {
               "kind": "primitive",
               "name": "boolean"
+            }
+          },
+          {
+            "name": "riding",
+            "path": "lh.player.riding",
+            "description": "Entity the player is riding, or nil",
+            "kind": "property",
+            "type": {
+              "kind": "optional",
+              "element": {
+                "kind": "reference",
+                "id": "Entity"
+              }
             }
           },
           {
@@ -1739,7 +1791,7 @@
               {
                 "name": "foliageColor",
                 "path": "lh.pos.biome.foliageColor",
-                "description": "Foliage color of the biome",
+                "description": "Foliage color of the biome as an ARGB integer",
                 "kind": "property",
                 "type": {
                   "kind": "reference",
@@ -1749,7 +1801,7 @@
               {
                 "name": "grassColor",
                 "path": "lh.pos.biome.grassColor",
-                "description": "Grass color of the biome",
+                "description": "Grass color of the biome as an ARGB integer",
                 "kind": "property",
                 "type": {
                   "kind": "reference",
@@ -1789,7 +1841,7 @@
               {
                 "name": "skyColor",
                 "path": "lh.pos.biome.skyColor",
-                "description": "Sky color of the biome",
+                "description": "Sky color of the biome as an ARGB integer",
                 "kind": "property",
                 "type": {
                   "kind": "reference",
@@ -1809,7 +1861,7 @@
               {
                 "name": "waterColor",
                 "path": "lh.pos.biome.waterColor",
-                "description": "Water color of the biome",
+                "description": "Water color of the biome as an ARGB integer",
                 "kind": "property",
                 "type": {
                   "kind": "reference",
@@ -2154,6 +2206,51 @@
           "kind": "primitive",
           "name": "nil"
         }
+      },
+      {
+        "name": "settings",
+        "path": "lh.settings",
+        "description": "",
+        "kind": "namespace",
+        "children": [
+          {
+            "name": "get",
+            "path": "lh.settings.get",
+            "description": "Return the saved value or manifest default for a hudpack setting. Returns nil when the setting is not declared by the current hudpack.",
+            "kind": "function",
+            "parameters": [
+              {
+                "name": "key",
+                "description": "Setting key declared in pack.json",
+                "optional": false,
+                "type": {
+                  "kind": "primitive",
+                  "name": "string"
+                }
+              }
+            ],
+            "returnType": {
+              "kind": "optional",
+              "element": {
+                "kind": "union",
+                "alternatives": [
+                  {
+                    "kind": "primitive",
+                    "name": "boolean"
+                  },
+                  {
+                    "kind": "primitive",
+                    "name": "number"
+                  },
+                  {
+                    "kind": "primitive",
+                    "name": "string"
+                  }
+                ]
+              }
+            }
+          }
+        ]
       },
       {
         "name": "slots",
@@ -2554,24 +2651,20 @@
       "fields": [
         {
           "name": "backgroundColor",
-          "description": "ARGB integer, RGB/ARGB hex string, or Color table",
+          "description": "Background color",
           "optional": true,
           "type": {
-            "kind": "union",
-            "alternatives": [
-              {
-                "kind": "primitive",
-                "name": "string"
-              },
-              {
-                "kind": "primitive",
-                "name": "integer"
-              },
-              {
-                "kind": "reference",
-                "id": "Color"
-              }
-            ]
+            "kind": "reference",
+            "id": "Color"
+          }
+        },
+        {
+          "name": "drawAir",
+          "description": "Reserve one block width for air",
+          "optional": true,
+          "type": {
+            "kind": "primitive",
+            "name": "boolean"
           }
         },
         {
@@ -2585,20 +2678,20 @@
         },
         {
           "name": "offsetX",
-          "description": "Local horizontal offset",
+          "description": "Horizontal offset from the canvas origin or row position; defaults to 0",
           "optional": true,
           "type": {
             "kind": "primitive",
-            "name": "integer"
+            "name": "number"
           }
         },
         {
           "name": "offsetY",
-          "description": "Local vertical offset",
+          "description": "Vertical offset from the canvas origin or row position; defaults to 0",
           "optional": true,
           "type": {
             "kind": "primitive",
-            "name": "integer"
+            "name": "number"
           }
         },
         {
@@ -2612,7 +2705,7 @@
         },
         {
           "name": "originX",
-          "description": "Canvas-only rotation pivot X relative to the element",
+          "description": "Rotation pivot X in unscaled pixels from the element's top-left; defaults to 0",
           "optional": true,
           "type": {
             "kind": "primitive",
@@ -2621,7 +2714,7 @@
         },
         {
           "name": "originY",
-          "description": "Canvas-only rotation pivot Y relative to the element",
+          "description": "Rotation pivot Y in unscaled pixels from the element's top-left; defaults to 0",
           "optional": true,
           "type": {
             "kind": "primitive",
@@ -2648,7 +2741,7 @@
         },
         {
           "name": "rotation",
-          "description": "Canvas-only clockwise 2D rotation in degrees",
+          "description": "Clockwise 2D rotation in degrees after layout; defaults to 0",
           "optional": true,
           "type": {
             "kind": "primitive",
@@ -2657,7 +2750,7 @@
         },
         {
           "name": "scale",
-          "description": "Scale relative to the section; overrides the section default",
+          "description": "Scale multiplied by the section scale and the applicable text or icon scale",
           "optional": true,
           "type": {
             "kind": "primitive",
@@ -2671,24 +2764,6 @@
           "type": {
             "kind": "primitive",
             "name": "boolean"
-          }
-        },
-        {
-          "name": "x",
-          "description": "Canvas-local X; defaults to 0",
-          "optional": true,
-          "type": {
-            "kind": "primitive",
-            "name": "number"
-          }
-        },
-        {
-          "name": "y",
-          "description": "Canvas-local Y; defaults to 0",
-          "optional": true,
-          "type": {
-            "kind": "primitive",
-            "name": "number"
           }
         },
         {
@@ -2725,6 +2800,18 @@
               {
                 "kind": "literal",
                 "value": "topRight"
+              },
+              {
+                "kind": "literal",
+                "value": "centerLeft"
+              },
+              {
+                "kind": "literal",
+                "value": "center"
+              },
+              {
+                "kind": "literal",
+                "value": "centerRight"
               },
               {
                 "kind": "literal",
@@ -2788,7 +2875,7 @@
         },
         {
           "name": "offsetX",
-          "description": "Horizontal inset for edge anchors or signed shift for center anchors",
+          "description": "Horizontal inset from the left or right edge, or signed shift from the horizontal center",
           "optional": true,
           "type": {
             "kind": "primitive",
@@ -2797,7 +2884,7 @@
         },
         {
           "name": "offsetY",
-          "description": "Vertical screen-edge inset",
+          "description": "Vertical inset from the top or bottom edge, or signed shift from the vertical center; defaults to 0",
           "optional": true,
           "type": {
             "kind": "primitive",
@@ -2823,34 +2910,21 @@
           }
         },
         {
-          "name": "shadow",
-          "description": "Draw text shadow",
-          "optional": true,
-          "type": {
-            "kind": "primitive",
-            "name": "boolean"
-          }
-        },
-        {
           "name": "textColor",
           "description": "Text color",
           "optional": true,
           "type": {
-            "kind": "union",
-            "alternatives": [
-              {
-                "kind": "primitive",
-                "name": "string"
-              },
-              {
-                "kind": "primitive",
-                "name": "integer"
-              },
-              {
-                "kind": "reference",
-                "id": "Color"
-              }
-            ]
+            "kind": "reference",
+            "id": "Color"
+          }
+        },
+        {
+          "name": "textShadow",
+          "description": "Draw text shadow by default; defaults to true",
+          "optional": true,
+          "type": {
+            "kind": "primitive",
+            "name": "boolean"
           }
         },
         {
@@ -3530,111 +3604,22 @@
     },
     {
       "id": "Color",
-      "kind": "model",
       "name": "Color",
-      "fields": [
-        {
-          "name": "a",
-          "description": "Alpha channel (0 to 255); defaults to 255 for input tables",
-          "optional": false,
-          "type": {
-            "kind": "primitive",
-            "name": "integer"
-          }
-        },
-        {
-          "name": "asInt",
-          "description": "Current channels packed as a signed ARGB integer (0xAARRGGBB)",
-          "optional": false,
-          "type": {
-            "kind": "primitive",
-            "name": "integer"
-          }
-        },
-        {
-          "name": "asString",
-          "description": "Current channels as #AARRGGBB",
-          "optional": false,
-          "type": {
+      "kind": "alias",
+      "description": "Packed ARGB integer (0xAARRGGBB) or a 6-digit RGB / 8-digit ARGB hex string with an optional #. Six-digit strings are opaque. Integer alpha is always read from the top byte.",
+      "type": {
+        "kind": "union",
+        "alternatives": [
+          {
             "kind": "primitive",
             "name": "string"
-          }
-        },
-        {
-          "name": "b",
-          "description": "Blue channel (0 to 255)",
-          "optional": false,
-          "type": {
+          },
+          {
             "kind": "primitive",
             "name": "integer"
           }
-        },
-        {
-          "name": "g",
-          "description": "Green channel (0 to 255)",
-          "optional": false,
-          "type": {
-            "kind": "primitive",
-            "name": "integer"
-          }
-        },
-        {
-          "name": "r",
-          "description": "Red channel (0 to 255)",
-          "optional": false,
-          "type": {
-            "kind": "primitive",
-            "name": "integer"
-          }
-        }
-      ]
-    },
-    {
-      "id": "ColorInput",
-      "kind": "input",
-      "name": "ColorInput",
-      "model": {
-        "kind": "reference",
-        "id": "Color"
-      },
-      "fields": [
-        {
-          "name": "a",
-          "description": "Alpha channel (0 to 255); defaults to 255 for input tables",
-          "optional": true,
-          "type": {
-            "kind": "primitive",
-            "name": "integer"
-          }
-        },
-        {
-          "name": "b",
-          "description": "Blue channel (0 to 255)",
-          "optional": false,
-          "type": {
-            "kind": "primitive",
-            "name": "integer"
-          }
-        },
-        {
-          "name": "g",
-          "description": "Green channel (0 to 255)",
-          "optional": false,
-          "type": {
-            "kind": "primitive",
-            "name": "integer"
-          }
-        },
-        {
-          "name": "r",
-          "description": "Red channel (0 to 255)",
-          "optional": false,
-          "type": {
-            "kind": "primitive",
-            "name": "integer"
-          }
-        }
-      ]
+        ]
+      }
     },
     {
       "id": "Damage",
@@ -3808,6 +3793,15 @@
           }
         },
         {
+          "name": "equipment",
+          "description": "Equipment slots, or nil for non-living entities",
+          "optional": true,
+          "type": {
+            "kind": "reference",
+            "id": "EntityEquipment"
+          }
+        },
+        {
           "name": "health",
           "description": "Current health, or 0 for non-living entities",
           "optional": false,
@@ -3871,6 +3865,15 @@
           }
         },
         {
+          "name": "riding",
+          "description": "Entity this entity is riding, or nil",
+          "optional": true,
+          "type": {
+            "kind": "reference",
+            "id": "Entity"
+          }
+        },
+        {
           "name": "uuid",
           "description": "World entity UUID",
           "optional": false,
@@ -3909,6 +3912,85 @@
       ]
     },
     {
+      "id": "EntityEquipment",
+      "kind": "model",
+      "name": "EntityEquipment",
+      "fields": [
+        {
+          "name": "body",
+          "description": "Body armor stack",
+          "optional": false,
+          "type": {
+            "kind": "reference",
+            "id": "ItemStack"
+          }
+        },
+        {
+          "name": "chest",
+          "description": "Chest armor stack",
+          "optional": false,
+          "type": {
+            "kind": "reference",
+            "id": "ItemStack"
+          }
+        },
+        {
+          "name": "feet",
+          "description": "Feet armor stack",
+          "optional": false,
+          "type": {
+            "kind": "reference",
+            "id": "ItemStack"
+          }
+        },
+        {
+          "name": "head",
+          "description": "Head armor stack",
+          "optional": false,
+          "type": {
+            "kind": "reference",
+            "id": "ItemStack"
+          }
+        },
+        {
+          "name": "legs",
+          "description": "Leg armor stack",
+          "optional": false,
+          "type": {
+            "kind": "reference",
+            "id": "ItemStack"
+          }
+        },
+        {
+          "name": "mainHand",
+          "description": "Main-hand stack",
+          "optional": false,
+          "type": {
+            "kind": "reference",
+            "id": "ItemStack"
+          }
+        },
+        {
+          "name": "offHand",
+          "description": "Off-hand stack",
+          "optional": false,
+          "type": {
+            "kind": "reference",
+            "id": "ItemStack"
+          }
+        },
+        {
+          "name": "saddle",
+          "description": "Saddle stack, or nil before Minecraft 1.21.5",
+          "optional": true,
+          "type": {
+            "kind": "reference",
+            "id": "ItemStack"
+          }
+        }
+      ]
+    },
+    {
       "id": "EntityInput",
       "kind": "input",
       "name": "EntityInput",
@@ -3935,24 +4017,11 @@
       "fields": [
         {
           "name": "backgroundColor",
-          "description": "ARGB integer, RGB/ARGB hex string, or Color table",
+          "description": "Background color",
           "optional": true,
           "type": {
-            "kind": "union",
-            "alternatives": [
-              {
-                "kind": "primitive",
-                "name": "string"
-              },
-              {
-                "kind": "primitive",
-                "name": "integer"
-              },
-              {
-                "kind": "reference",
-                "id": "Color"
-              }
-            ]
+            "kind": "reference",
+            "id": "Color"
           }
         },
         {
@@ -3975,20 +4044,20 @@
         },
         {
           "name": "offsetX",
-          "description": "Local horizontal offset",
+          "description": "Horizontal offset from the canvas origin or row position; defaults to 0",
           "optional": true,
           "type": {
             "kind": "primitive",
-            "name": "integer"
+            "name": "number"
           }
         },
         {
           "name": "offsetY",
-          "description": "Local vertical offset",
+          "description": "Vertical offset from the canvas origin or row position; defaults to 0",
           "optional": true,
           "type": {
             "kind": "primitive",
-            "name": "integer"
+            "name": "number"
           }
         },
         {
@@ -4002,7 +4071,7 @@
         },
         {
           "name": "originX",
-          "description": "Canvas-only rotation pivot X relative to the element",
+          "description": "Rotation pivot X in unscaled pixels from the element's top-left; defaults to 0",
           "optional": true,
           "type": {
             "kind": "primitive",
@@ -4011,7 +4080,7 @@
         },
         {
           "name": "originY",
-          "description": "Canvas-only rotation pivot Y relative to the element",
+          "description": "Rotation pivot Y in unscaled pixels from the element's top-left; defaults to 0",
           "optional": true,
           "type": {
             "kind": "primitive",
@@ -4029,7 +4098,7 @@
         },
         {
           "name": "rotation",
-          "description": "Canvas-only clockwise 2D rotation in degrees",
+          "description": "Clockwise 2D rotation in degrees after layout; defaults to 0",
           "optional": true,
           "type": {
             "kind": "primitive",
@@ -4038,7 +4107,7 @@
         },
         {
           "name": "scale",
-          "description": "Scale relative to the section; overrides the section default",
+          "description": "Scale multiplied by the section scale and the applicable text or icon scale",
           "optional": true,
           "type": {
             "kind": "primitive",
@@ -4052,24 +4121,6 @@
           "type": {
             "kind": "primitive",
             "name": "boolean"
-          }
-        },
-        {
-          "name": "x",
-          "description": "Canvas-local X; defaults to 0",
-          "optional": true,
-          "type": {
-            "kind": "primitive",
-            "name": "number"
-          }
-        },
-        {
-          "name": "y",
-          "description": "Canvas-local Y; defaults to 0",
-          "optional": true,
-          "type": {
-            "kind": "primitive",
-            "name": "number"
           }
         },
         {
@@ -4109,7 +4160,7 @@
         },
         {
           "name": "group",
-          "description": "Profile name, or LuaHUD for system errors",
+          "description": "Display name of the profile, or LuaHUD for system errors",
           "optional": false,
           "type": {
             "kind": "primitive",
@@ -4316,21 +4367,8 @@
           "description": "Top or left color",
           "optional": false,
           "type": {
-            "kind": "union",
-            "alternatives": [
-              {
-                "kind": "primitive",
-                "name": "string"
-              },
-              {
-                "kind": "primitive",
-                "name": "integer"
-              },
-              {
-                "kind": "reference",
-                "id": "Color"
-              }
-            ]
+            "kind": "reference",
+            "id": "Color"
           }
         },
         {
@@ -4347,21 +4385,8 @@
           "description": "Bottom or right color",
           "optional": false,
           "type": {
-            "kind": "union",
-            "alternatives": [
-              {
-                "kind": "primitive",
-                "name": "string"
-              },
-              {
-                "kind": "primitive",
-                "name": "integer"
-              },
-              {
-                "kind": "reference",
-                "id": "Color"
-              }
-            ]
+            "kind": "reference",
+            "id": "Color"
           }
         }
       ]
@@ -4399,8 +4424,8 @@
           }
         },
         {
-          "name": "jumpStrength",
-          "description": "Effective jump-strength attribute (not jump height)",
+          "name": "jumpHeight",
+          "description": "Full-charge jump height on ordinary ground in blocks (vertical rise for camels)",
           "optional": false,
           "type": {
             "kind": "primitive",
@@ -4409,7 +4434,7 @@
         },
         {
           "name": "movementSpeed",
-          "description": "Effective movement-speed attribute (not blocks per second)",
+          "description": "Steady forward speed on ordinary flat ground in blocks per second",
           "optional": false,
           "type": {
             "kind": "primitive",
@@ -4434,24 +4459,11 @@
       "fields": [
         {
           "name": "backgroundColor",
-          "description": "ARGB integer, RGB/ARGB hex string, or Color table",
+          "description": "Background color",
           "optional": true,
           "type": {
-            "kind": "union",
-            "alternatives": [
-              {
-                "kind": "primitive",
-                "name": "string"
-              },
-              {
-                "kind": "primitive",
-                "name": "integer"
-              },
-              {
-                "kind": "reference",
-                "id": "Color"
-              }
-            ]
+            "kind": "reference",
+            "id": "Color"
           }
         },
         {
@@ -4465,20 +4477,20 @@
         },
         {
           "name": "offsetX",
-          "description": "Local horizontal offset",
+          "description": "Horizontal offset from the canvas origin or row position; defaults to 0",
           "optional": true,
           "type": {
             "kind": "primitive",
-            "name": "integer"
+            "name": "number"
           }
         },
         {
           "name": "offsetY",
-          "description": "Local vertical offset",
+          "description": "Vertical offset from the canvas origin or row position; defaults to 0",
           "optional": true,
           "type": {
             "kind": "primitive",
-            "name": "integer"
+            "name": "number"
           }
         },
         {
@@ -4492,7 +4504,7 @@
         },
         {
           "name": "originX",
-          "description": "Canvas-only rotation pivot X relative to the element",
+          "description": "Rotation pivot X in unscaled pixels from the element's top-left; defaults to 0",
           "optional": true,
           "type": {
             "kind": "primitive",
@@ -4501,7 +4513,7 @@
         },
         {
           "name": "originY",
-          "description": "Canvas-only rotation pivot Y relative to the element",
+          "description": "Rotation pivot Y in unscaled pixels from the element's top-left; defaults to 0",
           "optional": true,
           "type": {
             "kind": "primitive",
@@ -4510,7 +4522,7 @@
         },
         {
           "name": "rotation",
-          "description": "Canvas-only clockwise 2D rotation in degrees",
+          "description": "Clockwise 2D rotation in degrees after layout; defaults to 0",
           "optional": true,
           "type": {
             "kind": "primitive",
@@ -4519,25 +4531,7 @@
         },
         {
           "name": "scale",
-          "description": "Scale relative to the section; overrides the section default",
-          "optional": true,
-          "type": {
-            "kind": "primitive",
-            "name": "number"
-          }
-        },
-        {
-          "name": "x",
-          "description": "Canvas-local X; defaults to 0",
-          "optional": true,
-          "type": {
-            "kind": "primitive",
-            "name": "number"
-          }
-        },
-        {
-          "name": "y",
-          "description": "Canvas-local Y; defaults to 0",
+          "description": "Scale multiplied by the section scale and the applicable text or icon scale",
           "optional": true,
           "type": {
             "kind": "primitive",
@@ -4562,6 +4556,15 @@
       "name": "ItemStack",
       "fields": [
         {
+          "name": "breakable",
+          "description": "Whether this stack can take durability damage",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "boolean"
+          }
+        },
+        {
           "name": "count",
           "description": "Stack count; defaults to 1 for input tables",
           "optional": false,
@@ -4572,8 +4575,8 @@
         },
         {
           "name": "damage",
-          "description": "Current item damage",
-          "optional": true,
+          "description": "Current item damage, or -1 if unbreakable",
+          "optional": false,
           "type": {
             "kind": "primitive",
             "name": "integer"
@@ -4581,11 +4584,20 @@
         },
         {
           "name": "damageLeft",
-          "description": "Remaining durability",
-          "optional": true,
+          "description": "Remaining durability, or -1 if unbreakable",
+          "optional": false,
           "type": {
             "kind": "primitive",
             "name": "integer"
+          }
+        },
+        {
+          "name": "enchantable",
+          "description": "Whether this stack supports enchanting at a table or an anvil using the loaded world's enchantments",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "boolean"
           }
         },
         {
@@ -4624,8 +4636,8 @@
         },
         {
           "name": "maxDamage",
-          "description": "Maximum durability",
-          "optional": true,
+          "description": "Maximum durability, or -1 if unbreakable",
+          "optional": false,
           "type": {
             "kind": "primitive",
             "name": "integer"
@@ -4662,7 +4674,7 @@
         },
         {
           "name": "damage",
-          "description": "Current item damage",
+          "description": "Current item damage, or -1 if unbreakable",
           "optional": true,
           "type": {
             "kind": "primitive",
@@ -4671,7 +4683,7 @@
         },
         {
           "name": "damageLeft",
-          "description": "Remaining durability",
+          "description": "Remaining durability, or -1 if unbreakable",
           "optional": true,
           "type": {
             "kind": "primitive",
@@ -4968,21 +4980,8 @@
           "description": "Border color; defaults to white",
           "optional": true,
           "type": {
-            "kind": "union",
-            "alternatives": [
-              {
-                "kind": "primitive",
-                "name": "string"
-              },
-              {
-                "kind": "primitive",
-                "name": "integer"
-              },
-              {
-                "kind": "reference",
-                "id": "Color"
-              }
-            ]
+            "kind": "reference",
+            "id": "Color"
           }
         },
         {
@@ -4999,21 +4998,8 @@
           "description": "Fill color; defaults to white",
           "optional": true,
           "type": {
-            "kind": "union",
-            "alternatives": [
-              {
-                "kind": "primitive",
-                "name": "string"
-              },
-              {
-                "kind": "primitive",
-                "name": "integer"
-              },
-              {
-                "kind": "reference",
-                "id": "Color"
-              }
-            ]
+            "kind": "reference",
+            "id": "Color"
           }
         },
         {
@@ -5062,6 +5048,18 @@
               },
               {
                 "kind": "literal",
+                "value": "centerLeft"
+              },
+              {
+                "kind": "literal",
+                "value": "center"
+              },
+              {
+                "kind": "literal",
+                "value": "centerRight"
+              },
+              {
+                "kind": "literal",
                 "value": "bottomLeft"
               },
               {
@@ -5077,24 +5075,11 @@
         },
         {
           "name": "backgroundColor",
-          "description": "ARGB integer, RGB/ARGB hex string, or Color table",
+          "description": "Background color",
           "optional": true,
           "type": {
-            "kind": "union",
-            "alternatives": [
-              {
-                "kind": "primitive",
-                "name": "string"
-              },
-              {
-                "kind": "primitive",
-                "name": "integer"
-              },
-              {
-                "kind": "reference",
-                "id": "Color"
-              }
-            ]
+            "kind": "reference",
+            "id": "Color"
           }
         },
         {
@@ -5108,7 +5093,7 @@
         },
         {
           "name": "iconScale",
-          "description": "Default item, stack, block, entity, and texture scale relative to the section",
+          "description": "Item, stack, block, entity, and texture scale multiplier; defaults to 1",
           "optional": true,
           "type": {
             "kind": "primitive",
@@ -5165,6 +5150,15 @@
           }
         },
         {
+          "name": "inlineGap",
+          "description": "Unscaled transparent gap between visible elements; defaults to 0",
+          "optional": true,
+          "type": {
+            "kind": "primitive",
+            "name": "integer"
+          }
+        },
+        {
           "name": "inlineSpacing",
           "description": "Unscaled background spacing between visible elements; defaults to 0",
           "optional": true,
@@ -5175,7 +5169,7 @@
         },
         {
           "name": "offsetX",
-          "description": "Horizontal inset for edge anchors or signed shift for center anchors",
+          "description": "Horizontal inset from the left or right edge, or signed shift from the horizontal center",
           "optional": true,
           "type": {
             "kind": "primitive",
@@ -5184,7 +5178,7 @@
         },
         {
           "name": "offsetY",
-          "description": "Vertical screen-edge inset",
+          "description": "Vertical inset from the top or bottom edge, or signed shift from the vertical center; defaults to 0",
           "optional": true,
           "type": {
             "kind": "primitive",
@@ -5194,6 +5188,33 @@
         {
           "name": "opacity",
           "description": "Opacity from 0 to 1; multiplies section opacity and color alpha; defaults to 1",
+          "optional": true,
+          "type": {
+            "kind": "primitive",
+            "name": "number"
+          }
+        },
+        {
+          "name": "originX",
+          "description": "Rotation pivot X in unscaled pixels from the section's top-left; defaults to 0",
+          "optional": true,
+          "type": {
+            "kind": "primitive",
+            "name": "number"
+          }
+        },
+        {
+          "name": "originY",
+          "description": "Rotation pivot Y in unscaled pixels from the section's top-left; defaults to 0",
+          "optional": true,
+          "type": {
+            "kind": "primitive",
+            "name": "number"
+          }
+        },
+        {
+          "name": "rotation",
+          "description": "Clockwise 2D rotation in degrees after layout; defaults to 0",
           "optional": true,
           "type": {
             "kind": "primitive",
@@ -5241,6 +5262,15 @@
           }
         },
         {
+          "name": "rowGap",
+          "description": "Unscaled transparent gap between rows; defaults to 0",
+          "optional": true,
+          "type": {
+            "kind": "primitive",
+            "name": "integer"
+          }
+        },
+        {
           "name": "rowHeight",
           "description": "Fixed unscaled row height, or auto to fit the tallest element; defaults to auto",
           "optional": true,
@@ -5260,7 +5290,7 @@
         },
         {
           "name": "rowSpacing",
-          "description": "Unscaled background spacing around each row, favoring the top; defaults to 2",
+          "description": "Unscaled background spacing around each row, favoring the top edge; defaults to 2",
           "optional": true,
           "type": {
             "kind": "primitive",
@@ -5277,43 +5307,30 @@
           }
         },
         {
-          "name": "shadow",
-          "description": "Draw text shadow",
-          "optional": true,
-          "type": {
-            "kind": "primitive",
-            "name": "boolean"
-          }
-        },
-        {
           "name": "textColor",
           "description": "Text color",
           "optional": true,
           "type": {
-            "kind": "union",
-            "alternatives": [
-              {
-                "kind": "primitive",
-                "name": "string"
-              },
-              {
-                "kind": "primitive",
-                "name": "integer"
-              },
-              {
-                "kind": "reference",
-                "id": "Color"
-              }
-            ]
+            "kind": "reference",
+            "id": "Color"
           }
         },
         {
           "name": "textScale",
-          "description": "Default text scale relative to the section; defaults to 1",
+          "description": "Text scale multiplier; defaults to 1",
           "optional": true,
           "type": {
             "kind": "primitive",
             "name": "number"
+          }
+        },
+        {
+          "name": "textShadow",
+          "description": "Draw text shadow by default; defaults to true",
+          "optional": true,
+          "type": {
+            "kind": "primitive",
+            "name": "boolean"
           }
         },
         {
@@ -5334,24 +5351,11 @@
       "fields": [
         {
           "name": "backgroundColor",
-          "description": "ARGB integer, RGB/ARGB hex string, or Color table",
+          "description": "Background color",
           "optional": true,
           "type": {
-            "kind": "union",
-            "alternatives": [
-              {
-                "kind": "primitive",
-                "name": "string"
-              },
-              {
-                "kind": "primitive",
-                "name": "integer"
-              },
-              {
-                "kind": "reference",
-                "id": "Color"
-              }
-            ]
+            "kind": "reference",
+            "id": "Color"
           }
         },
         {
@@ -5374,20 +5378,20 @@
         },
         {
           "name": "offsetX",
-          "description": "Local horizontal offset",
+          "description": "Horizontal offset from the canvas origin or row position; defaults to 0",
           "optional": true,
           "type": {
             "kind": "primitive",
-            "name": "integer"
+            "name": "number"
           }
         },
         {
           "name": "offsetY",
-          "description": "Local vertical offset",
+          "description": "Vertical offset from the canvas origin or row position; defaults to 0",
           "optional": true,
           "type": {
             "kind": "primitive",
-            "name": "integer"
+            "name": "number"
           }
         },
         {
@@ -5401,7 +5405,7 @@
         },
         {
           "name": "originX",
-          "description": "Canvas-only rotation pivot X relative to the element",
+          "description": "Rotation pivot X in unscaled pixels from the element's top-left; defaults to 0",
           "optional": true,
           "type": {
             "kind": "primitive",
@@ -5410,7 +5414,7 @@
         },
         {
           "name": "originY",
-          "description": "Canvas-only rotation pivot Y relative to the element",
+          "description": "Rotation pivot Y in unscaled pixels from the element's top-left; defaults to 0",
           "optional": true,
           "type": {
             "kind": "primitive",
@@ -5419,7 +5423,7 @@
         },
         {
           "name": "rotation",
-          "description": "Canvas-only clockwise 2D rotation in degrees",
+          "description": "Clockwise 2D rotation in degrees after layout; defaults to 0",
           "optional": true,
           "type": {
             "kind": "primitive",
@@ -5428,7 +5432,7 @@
         },
         {
           "name": "scale",
-          "description": "Scale relative to the section; overrides the section default",
+          "description": "Scale multiplied by the section scale and the applicable text or icon scale",
           "optional": true,
           "type": {
             "kind": "primitive",
@@ -5460,24 +5464,6 @@
           "type": {
             "kind": "primitive",
             "name": "boolean"
-          }
-        },
-        {
-          "name": "x",
-          "description": "Canvas-local X; defaults to 0",
-          "optional": true,
-          "type": {
-            "kind": "primitive",
-            "name": "number"
-          }
-        },
-        {
-          "name": "y",
-          "description": "Canvas-local Y; defaults to 0",
-          "optional": true,
-          "type": {
-            "kind": "primitive",
-            "name": "number"
           }
         }
       ]
@@ -5637,21 +5623,8 @@
           "description": "Color; defaults to white",
           "optional": true,
           "type": {
-            "kind": "union",
-            "alternatives": [
-              {
-                "kind": "primitive",
-                "name": "string"
-              },
-              {
-                "kind": "primitive",
-                "name": "integer"
-              },
-              {
-                "kind": "reference",
-                "id": "Color"
-              }
-            ]
+            "kind": "reference",
+            "id": "Color"
           }
         },
         {
@@ -5706,42 +5679,38 @@
       "fields": [
         {
           "name": "backgroundColor",
-          "description": "ARGB integer, RGB/ARGB hex string, or Color table",
+          "description": "Background color",
           "optional": true,
           "type": {
-            "kind": "union",
-            "alternatives": [
-              {
-                "kind": "primitive",
-                "name": "string"
-              },
-              {
-                "kind": "primitive",
-                "name": "integer"
-              },
-              {
-                "kind": "reference",
-                "id": "Color"
-              }
-            ]
+            "kind": "reference",
+            "id": "Color"
+          }
+        },
+        {
+          "name": "color",
+          "description": "Text color; defaults to the current section or canvas setting",
+          "optional": true,
+          "type": {
+            "kind": "reference",
+            "id": "Color"
           }
         },
         {
           "name": "offsetX",
-          "description": "Local horizontal offset",
+          "description": "Horizontal offset from the canvas origin or row position; defaults to 0",
           "optional": true,
           "type": {
             "kind": "primitive",
-            "name": "integer"
+            "name": "number"
           }
         },
         {
           "name": "offsetY",
-          "description": "Local vertical offset",
+          "description": "Vertical offset from the canvas origin or row position; defaults to 0",
           "optional": true,
           "type": {
             "kind": "primitive",
-            "name": "integer"
+            "name": "number"
           }
         },
         {
@@ -5755,7 +5724,7 @@
         },
         {
           "name": "originX",
-          "description": "Canvas-only rotation pivot X relative to the element",
+          "description": "Rotation pivot X in unscaled pixels from the element's top-left; defaults to 0",
           "optional": true,
           "type": {
             "kind": "primitive",
@@ -5764,7 +5733,7 @@
         },
         {
           "name": "originY",
-          "description": "Canvas-only rotation pivot Y relative to the element",
+          "description": "Rotation pivot Y in unscaled pixels from the element's top-left; defaults to 0",
           "optional": true,
           "type": {
             "kind": "primitive",
@@ -5773,7 +5742,7 @@
         },
         {
           "name": "rotation",
-          "description": "Canvas-only clockwise 2D rotation in degrees",
+          "description": "Clockwise 2D rotation in degrees after layout; defaults to 0",
           "optional": true,
           "type": {
             "kind": "primitive",
@@ -5782,7 +5751,7 @@
         },
         {
           "name": "scale",
-          "description": "Scale relative to the section; overrides the section default",
+          "description": "Scale multiplied by the section scale and the applicable text or icon scale",
           "optional": true,
           "type": {
             "kind": "primitive",
@@ -5791,51 +5760,11 @@
         },
         {
           "name": "shadow",
-          "description": "Draw text shadow",
+          "description": "Draw text shadow; defaults to the current section or canvas setting",
           "optional": true,
           "type": {
             "kind": "primitive",
             "name": "boolean"
-          }
-        },
-        {
-          "name": "textColor",
-          "description": "Text color",
-          "optional": true,
-          "type": {
-            "kind": "union",
-            "alternatives": [
-              {
-                "kind": "primitive",
-                "name": "string"
-              },
-              {
-                "kind": "primitive",
-                "name": "integer"
-              },
-              {
-                "kind": "reference",
-                "id": "Color"
-              }
-            ]
-          }
-        },
-        {
-          "name": "x",
-          "description": "Canvas-local X; defaults to 0",
-          "optional": true,
-          "type": {
-            "kind": "primitive",
-            "name": "number"
-          }
-        },
-        {
-          "name": "y",
-          "description": "Canvas-local Y; defaults to 0",
-          "optional": true,
-          "type": {
-            "kind": "primitive",
-            "name": "number"
           }
         }
       ]
@@ -5847,24 +5776,11 @@
       "fields": [
         {
           "name": "backgroundColor",
-          "description": "ARGB integer, RGB/ARGB hex string, or Color table",
+          "description": "Background color",
           "optional": true,
           "type": {
-            "kind": "union",
-            "alternatives": [
-              {
-                "kind": "primitive",
-                "name": "string"
-              },
-              {
-                "kind": "primitive",
-                "name": "integer"
-              },
-              {
-                "kind": "reference",
-                "id": "Color"
-              }
-            ]
+            "kind": "reference",
+            "id": "Color"
           }
         },
         {
@@ -5896,20 +5812,20 @@
         },
         {
           "name": "offsetX",
-          "description": "Local horizontal offset",
+          "description": "Horizontal offset from the canvas origin or row position; defaults to 0",
           "optional": true,
           "type": {
             "kind": "primitive",
-            "name": "integer"
+            "name": "number"
           }
         },
         {
           "name": "offsetY",
-          "description": "Local vertical offset",
+          "description": "Vertical offset from the canvas origin or row position; defaults to 0",
           "optional": true,
           "type": {
             "kind": "primitive",
-            "name": "integer"
+            "name": "number"
           }
         },
         {
@@ -5923,7 +5839,7 @@
         },
         {
           "name": "originX",
-          "description": "Canvas-only rotation pivot X relative to the element",
+          "description": "Rotation pivot X in unscaled pixels from the element's top-left; defaults to 0",
           "optional": true,
           "type": {
             "kind": "primitive",
@@ -5932,7 +5848,7 @@
         },
         {
           "name": "originY",
-          "description": "Canvas-only rotation pivot Y relative to the element",
+          "description": "Rotation pivot Y in unscaled pixels from the element's top-left; defaults to 0",
           "optional": true,
           "type": {
             "kind": "primitive",
@@ -5950,7 +5866,7 @@
         },
         {
           "name": "rotation",
-          "description": "Canvas-only clockwise 2D rotation in degrees",
+          "description": "Clockwise 2D rotation in degrees after layout; defaults to 0",
           "optional": true,
           "type": {
             "kind": "primitive",
@@ -5959,7 +5875,7 @@
         },
         {
           "name": "scale",
-          "description": "Scale relative to the section; overrides the section default",
+          "description": "Scale multiplied by the section scale and the applicable text or icon scale",
           "optional": true,
           "type": {
             "kind": "primitive",
@@ -5969,24 +5885,6 @@
         {
           "name": "width",
           "description": "Canvas target width; defaults to source region width",
-          "optional": true,
-          "type": {
-            "kind": "primitive",
-            "name": "number"
-          }
-        },
-        {
-          "name": "x",
-          "description": "Canvas-local X; defaults to 0",
-          "optional": true,
-          "type": {
-            "kind": "primitive",
-            "name": "number"
-          }
-        },
-        {
-          "name": "y",
-          "description": "Canvas-local Y; defaults to 0",
           "optional": true,
           "type": {
             "kind": "primitive",

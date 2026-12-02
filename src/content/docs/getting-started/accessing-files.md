@@ -5,8 +5,6 @@ sidebar:
   order: 3
 ---
 
-*I wrote `luahud/...` instead of `<minecraft directory>/config/luahud/...` below to avoid repetition.*
-
 To open the mod screen:
 
 - Press **H** in-game (the default keybind), or
