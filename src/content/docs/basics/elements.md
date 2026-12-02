@@ -13,7 +13,6 @@ Every element's draw function get one parameter + options.
 
 For example `lh.drawStack(stack, options)` gets [StackOptions](/options/stack-options). Options lets you define *how* you want to draw the element. See [Theming](/sections/theming) for inheritance details.
 
-# Basic Elements
 ## Text
 This is simply text. I don't think that this needs an explanation.
 
