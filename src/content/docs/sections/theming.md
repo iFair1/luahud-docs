@@ -51,7 +51,7 @@ lh.section({
     anchor = "topCenter",
     offsetY = 50,
     opacity = 0.5,
-    textShadow = true
+    textShadow = true,
     iconScale = 2,
 })
 
