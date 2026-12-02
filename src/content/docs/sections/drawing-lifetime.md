@@ -7,50 +7,58 @@ sidebar:
 
 LuaHUD draws the HUD by [Sections](/sections/sections). At some point, they need to be *cleared*, so the hud updates, or the HUD just disappears.
 
-Normally it clears the old section when the same callback runs again (section or output doesn't matter; only the callback):
+## Ordinary output belongs to its callback
+
+Without `duration`, LuaHUD doesn't clear the old section **until the same callback runs again**. Even if the callback doesn't draw anything or register a section.
 ```lua
 lh.on("death", function(death)
-    lh.section({
-        anchor = "topcenter",
-        offsety = 30,
-    })
-    lh.drawln(string.format("you died at §c%d §a%d §b%d", death.x, death.y, death.z))
+    -- death.attacker is an Entity model
+    if death.attacker ~= nil and death.attacker.id ~= "minecraft:player" then
+        lh.section({
+            anchor = "topcenter",
+            offsety = 30,
+        })
+        lh.drawln("You died to a mob")
+    end
 end)
 ```
+But you may not want this output to stay until you die once again.
 
-
-But it wouldn't want to have a death notification hours after you get your items back.
-
+## Duration
 To make it disappear after some time, you can use `duration`.
 
 ```lua
 lh.on("death", function(death)
-    lh.section({
-        anchor = "topcenter",
-        offsety = 30,
-        duration = 60
-    })
-    lh.drawln(string.format("you died at §c%d §a%d §b%d", death.x, death.y, death.z))
+    if death.attacker ~= nil and death.attacker.id ~= "minecraft:player" then
+        lh.section({
+            anchor = "topcenter",
+            offsety = 30,
+            duration = 60, -- 60 seconds in real time
+        })
+        lh.drawln("You died to a mob")
+    end
 end)
 ```
 
 Now, it goes away after 60 **seconds** instead of staying forever (or being replaced after the next death).
 
-But what if you die again in 60 seconds? I know that this is not the best example to explain this. Maybe imagine you're making a pickup indicator.
+## Section IDs
+`id` prevents the same sections being drawn onto each other.
 
-If the callback runs again before the duration ends, the new section is drawn onto the old one, because it doesn't know it's the same section.
-
-We can fix that by giving the section an **id**. Naming is not a big deal, any string is ok.
+For example:
 
 ```lua
-lh.on("death", function(death)
+lh.on("reload", function(profiles)
     lh.section({
-        id = "death-indicator",
-        anchor = "topcenter",
-        offsety = 30,
-        duration = 60,
+        id = "reload-notice",
+        duration = 3,
+        anchor = "topCenter",
+        offsetY = 20,
     })
-    lh.drawln(string.format("you died at §c%d §a%d §b%d", death.x, death.y, death.z))
+    lh.drawln(#profiles .. " profiles reloaded!")
 end)
 ```
-Now when this section is drawn, it replaces the section with the same id.
+
+Normally if reloads happened multiple times in 3 seconds, sections would overlap. You probably don't want this to happen.
+
+But with the an **id**, new section replaces the old one with the same id, so they never overlap.
