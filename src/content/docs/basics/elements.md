@@ -2,7 +2,7 @@
 title: Elements
 description: todo
 sidebar:
-  order: 35
+  order: 40
 ---
 
 Text is pretty useful, but also boring.
@@ -31,7 +31,7 @@ Texts work with the `§` character, so you actually don't need to separate every
 ### Example
 ```lua
 lh.drawln("I am a text!", {
-    backgroundColor = "#AA000000"
+    backgroundColor = "#AA000000",
     shadow = false,
 })
 lh.draw("I am another text in a new line! ")
@@ -78,8 +78,8 @@ local imaginaryItem = {
     id = "minecraft:diamond_sword", -- required
     count = 99, -- optional
     enchantments = { -- optional
-        "minecraft:sharpness": 5,
-        "minecraft:protection": 4
+        ["minecraft:sharpness"]: 5, -- If you don't know, [] is to make strings 
+        ["minecraft:protection"]: 4, -- with ":", keys without breaking
     }
 lh.drawStack(imaginaryItem)
 }
@@ -130,7 +130,8 @@ lh.drawTexture("luahud:icon.png") -- assets/luahud/icon.png
 ```
 
 # 3D Elements
-3D elements are drawn directly as references to real world. For example, when you draw your own player; the one on your screen walks as you do.
+3D elements are drawn directly as references to real world. For example, when you draw your own player; the one on your screen walks as you do. 
+But you can easily draw a non-existent mob or block too.
 
 They have yaw, pitch and roll options to turn them however you want.
 
@@ -187,4 +188,4 @@ lh.drawEntity({
 })
 ```
 
-Now finally, continue to [Events](/basics/events), my favorite feature.
+Now finally, continue to [Sections](/sections/sections), one of the coolest features after events.

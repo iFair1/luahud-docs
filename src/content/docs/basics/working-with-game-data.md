@@ -9,6 +9,12 @@ The [API Tree](/api) starts at `lh`.
 
 Most game information is readable under here: `lh.perf.fps`, `lh.player.health`, `lh.pos.biome.name`, and so on.
 
+:::note
+If you copy and paste codes below, they'll only run **once**, and stay at the initial value.
+
+Take a look at [Events](/basics/events) to understand, or simply wrap them inside `lh.on("tick", function()  your code here!!  end)`
+:::
+
 ## Fields
 These are the simplest ones. For example `lh.perf.fps` is a **field**.
 ```lua
@@ -47,4 +53,4 @@ if record ~= nil then -- Always nil check if the model can be nil
 end
 ```
 
-Continue to [Elements](/basics/elements) to see other ways of drawing.
+Continue to [Events](/basics/events) to make these HUDs update.

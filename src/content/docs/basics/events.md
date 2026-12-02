@@ -2,7 +2,7 @@
 title: Events
 description: todo
 sidebar:
-  order: 40
+  order: 35
 ---
 
 All previous examples had one problem: They ran once when the profile loaded.
@@ -41,3 +41,5 @@ lh.setInterval(20, "tick", function()
 end)
 ```
 The first draw happens on the 20th client tick after registration and refreshes every 20 ticks (1 second).
+
+Now continue to [Elements](/basics/elements) to see more than text.

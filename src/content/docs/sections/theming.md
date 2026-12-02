@@ -34,7 +34,7 @@ And it's not only the `backgroundColor`.
 |-|-|-|-|-|-|
 | backgroundColor | [Color](todo:I-am-going-to-make-this-to-(integer-or-string)-an-alias-with-a-description) | `0x80000000` | every element | default | *same* |
 | iconScale | >0 | `1` | Icons | multiplication | scale |
-| opacity | 0-1f | `1` | every element | multiplication | *same* |
+| opacity | >0, (actually 0-1) | `1` | every element | multiplication | *same* |
 | scale | >0 | `1` | all section | - | - |
 | textShadow | `boolean` | `true` | Text | default | shadow
 | textScale | >0 | `1` | Text | multiplication | scale |
