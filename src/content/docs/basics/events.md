@@ -1,6 +1,6 @@
 ---
 title: Events
-description: todo
+description: Use LuaHUD events and intervals to update your Minecraft HUD and respond to gameplay events.
 sidebar:
   order: 35
 ---

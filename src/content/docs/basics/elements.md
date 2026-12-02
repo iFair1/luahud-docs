@@ -1,6 +1,6 @@
 ---
 title: Elements
-description: todo
+description: Draw text, item icons, inventory stacks, textures, 3D blocks, and entities in your LuaHUD.
 sidebar:
   order: 40
 ---

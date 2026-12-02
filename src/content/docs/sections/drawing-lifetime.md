@@ -1,6 +1,6 @@
 ---
 title: Drawing Lifetime
-description: todo
+description: Control how long LuaHUD drawings stay visible with callback updates, section durations, and IDs.
 sidebar:
   order: 40
 ---

@@ -1,6 +1,6 @@
 ---
 title: Theming
-description: todo
+description: Style LuaHUD sections with shared colors, opacity, shadows, and scale, and override options for individual elements.
 sidebar:
   order: 30
 ---

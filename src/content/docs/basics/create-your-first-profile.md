@@ -1,6 +1,6 @@
 ---
 title: Create a Profile
-description: todo
+description: Create your first LuaHUD profile as a Lua file and find the profile folder to edit your Minecraft HUD.
 sidebar:
   order: 10
 ---

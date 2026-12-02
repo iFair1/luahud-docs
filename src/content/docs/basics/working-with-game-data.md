@@ -1,6 +1,6 @@
 ---
 title: Working with Game Data
-description: todo
+description: Read Minecraft game data in LuaHUD with fields and models, and handle optional values safely.
 sidebar:
   order: 30
 ---

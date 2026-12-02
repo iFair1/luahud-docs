@@ -1,6 +1,6 @@
 ---
 title: Draw a Text
-description: todo
+description: Draw text in your Minecraft HUD with LuaHUD and learn how to arrange text across multiple rows.
 sidebar:
   order: 20
 ---

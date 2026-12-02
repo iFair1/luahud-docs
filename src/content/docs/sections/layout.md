@@ -1,6 +1,6 @@
 ---
 title: Layout
-description: todo
+description: Arrange LuaHUD sections with anchors, offsets, rows, alignment, spacing, and drawing direction.
 sidebar:
   order: 20
 ---

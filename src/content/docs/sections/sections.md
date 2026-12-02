@@ -1,6 +1,6 @@
 ---
 title: Sections
-description: todo
+description: Organize your LuaHUD drawings into sections and control where groups of elements appear on screen.
 sidebar:
   order: 10
 ---
