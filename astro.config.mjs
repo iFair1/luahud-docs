@@ -38,6 +38,10 @@ export default defineConfig({
           items: [
             { autogenerate: { directory: 'sections' } }
           ]
+        },
+        {
+          label: "Miscellaneous",
+          items: [ { autogenerate: { directory: 'miscellaneous' } } ]
 				},
         {
           label: "Guides",

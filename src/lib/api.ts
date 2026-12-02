@@ -44,7 +44,7 @@ const definitionSchema = z.discriminatedUnion('kind', [
   z.object({ ...typeBase, kind: z.literal('model'), fields: z.array(fieldSchema) }),
   z.object({ ...typeBase, kind: z.literal('input'), fields: z.array(fieldSchema),
     model: z.object({ kind: z.literal('reference'), id: z.string().min(1) }).optional() }),
-  z.object({ ...typeBase, kind: z.literal('alias'), type: typeSchema }),
+  z.object({ ...typeBase, kind: z.literal('alias'), type: typeSchema, values: z.array(z.string()).optional() }),
 ]);
 export type TypeDefinition = z.infer<typeof definitionSchema>;
 

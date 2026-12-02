@@ -5944,7 +5944,20 @@
       "type": {
         "kind": "primitive",
         "name": "string"
-      }
+      },
+      "values": [
+        "air_bar",
+        "armor_bar",
+        "crosshair",
+        "experience_bar",
+        "experience_level",
+        "food_bar",
+        "health_bar",
+        "hotbar",
+        "mount_health",
+        "scoreboard",
+        "status_effects"
+      ]
     }
   ],
   "events": [

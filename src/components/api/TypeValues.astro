@@ -1,0 +1,9 @@
+---
+import { getType } from '../../lib/api';
+interface Props { id: string }
+const type = getType(Astro.props.id);
+if (type.kind !== 'alias' || !type.values?.length) throw new Error(`No fixed values for ${type.id}`);
+---
+<ul>
+  {type.values.map(value => <li><code>{value}</code></li>)}
+</ul>
