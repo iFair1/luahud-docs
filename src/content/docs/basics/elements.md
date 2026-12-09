@@ -38,6 +38,7 @@ lh.drawln("Hello, we're at the same row")
 ```
 
 ## Item
+
 This name is quite confusing. It actually includes **Blocks** too. But it has a difference from the 3D block rendering below. This draws the **item** version of the block.
 
 Yes, in Minecraft every block (excluding fluids, air, fire etc.) has an item copy of it.
@@ -59,6 +60,10 @@ lh.drawItem("minecraft:netherite_block", {
 lh.drawItem("mekanism:atomic_disassembler")
 lh.drawItem("artifacts:infinity_ham")
 ```
+
+:::tip
+IDs like these are generated dynamically, so you don't need to write them blindly. You need an editor with Lua language server though.
+:::
 
 ## ItemStack
 This is an [item](#item), but better. This draws actual item stacks from your inventory (or your imagination). 
