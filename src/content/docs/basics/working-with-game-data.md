@@ -44,6 +44,23 @@ When you read an `ItemStack` from the game, it's guaranteed to have a name. But 
 
 For example: `ItemStackInput` has a required `id`, `count` is optional, and `name` is not used.
 
+### Inheritance
+There's not much examples for this, but it's worth to mention.
+
+For example `LocalPlayer` inherits `Player`, and `Player` inherits `Entity` just like in the real game.
+
+You can pass `lh.player` to functions that want an `Entity`, and read values from a `Player` just like an `Entity`.
+
+```lua
+local entity = lh.facing.getTargetEntity(6)
+local player = entity:asPlayer()
+local localPlayer = lh.player
+
+lh.drawEntity(localPlayer, { scale = 2, newLine = true })
+lh.drawln("Distance: " .. player:distanceTo(localPlayer))
+```
+This assumes the target entity is not nil and a player. Otherwise it'll give a nil error, see below.
+
 ### Nil Check
 Models may be `nil`. For example if no music is playing nearby, `lh.sound.record` will be nil and Lua will throw an error the second you try to index it.
 ```lua
