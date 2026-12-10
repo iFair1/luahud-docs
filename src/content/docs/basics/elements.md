@@ -171,16 +171,16 @@ You draw it with `lh.drawEntity(entity, options)`.
 
 Once again `entity` is [Entity](/models/entity), and `options` is [EntityOptions](/options/entity-options).
 
-You can draw yourself too, because you are an entity overall.
+You can draw yourself too, because you are an entity too.
 ```lua
--- You can just draw lh.player because EntityInput literally has one uuid field
+-- lh.player is `LocalPlayer`, which is a child of `Entity`.
 lh.drawEntity(lh.player)
 ```
 
 or draw what you're looking at
 ```lua
 local targetEntity = lh.facing.getTargetEntity(nil, true) -- nil means exactly your reach (longer in creative mod for example)
-if targetEntity ~= nil then
+if targetEntity ~= nil then -- nil check is important, because it returns nil if you're not looking into something
     lh.drawEntity(targetEntity)
 end
 ```
