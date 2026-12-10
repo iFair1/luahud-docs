@@ -44,12 +44,6 @@ export default defineConfig({
           items: [ { autogenerate: { directory: 'miscellaneous' } } ]
 				},
         {
-          label: "Guides",
-          items: [
-            { autogenerate: { directory: 'guides' } }
-          ]
-				},
-        {
           label: 'Canvas',
           items: [{ autogenerate: { directory: 'canvas' } }],
         },
