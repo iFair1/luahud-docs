@@ -43,6 +43,16 @@ Model expose their own fields just like `lh`. So `pairs(model)` doesn't necessar
 When you read an `ItemStack` from the game, it's guaranteed to have a name. But you don't have to know its name to draw it on the screen. That's why most models have an `Input` version of them like `ItemStackInput`.
 
 For example: `ItemStackInput` has a required `id`, `count` is optional, and `name` is not used.
+```lua
+local chestplate = lh.slots.chest -- this is an itemStack
+local fakeItem = {
+    id = "minecraft:diamond_chestplate",
+    count = 23,
+}
+-- Both can be drawn perfectly fine
+lh.drawStack(chestplate)
+lh.drawStack(fakeItem)
+```
 
 ### Inheritance
 There's not much examples for this, but it's worth to mention.
