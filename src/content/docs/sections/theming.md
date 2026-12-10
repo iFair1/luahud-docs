@@ -55,10 +55,10 @@ lh.section({
     iconScale = 2,
 })
 
--- opacity became 1 again because it's multiplied. Shadow isn't touched so true.
+-- opacity became 1 again (0.5 * 2 is 1). Shadow isn't touched so it stays true.
 lh.drawln("I ran out of text ideas", { opacity = 2 })
 
--- opacity is a quarter. iconScale (scale) is 2.
+-- opacity is 0.25. iconScale (scale) is 2.
 lh.drawStack(lh.slots.chest, { opacity = 0.5, scale = 1 })
 
 -- textShadow (shadow) is overwritten. OffsetY is 80+50 = 130)

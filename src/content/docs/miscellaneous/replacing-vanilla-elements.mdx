@@ -7,6 +7,8 @@ sidebar:
 
 We can make incredible HUDs. What if you don't like the vanilla hotbar and want to make yours?
 
+You can easily make yours. But now there are two hotbars on the screen. How can you hide the original?
+
 You just need to call `lh.display.setHidden("hotbar", true)` to hide a vanilla HUD element.
 
 The HUD element stays hidden until either:
@@ -15,13 +17,12 @@ The HUD element stays hidden until either:
 
 This just hides the elements, so no incompatibility problems happen. It also doesn't reposition the remaining elements.
 
-For example, this HUD removes hides the scoreboard sidebar, and experience indicators (both the number and the bar):
+For example, this HUD hides the scoreboard sidebar, and experience indicators (both the number and the bar):
 ```lua
 lh.display.setHidden("scoreboard", false)
 lh.display.setHidden("experience_bar", false)
 lh.display.setHidden("experience_level", false)
 ```
-
 
 ## Element IDs
 These are all of the elements that you can hide. I think they're pretty self-explanatory.

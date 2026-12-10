@@ -32,9 +32,9 @@ You can shift your sections with `offsetX` and `offsetY`.
 
 These offsets move your section **inward** from the edge, or by the specified number of pixels from the center along the relevant axis.
 
-**Offsets** are also the only layout option for elements (all of them). Every single text, item, block, entity can have its own `offsetX` and `offsetY` value. It works by adding to the section's value, not overriding it like the most inheritable options.
+**Offsets** are also the only layout option for elements (all of them). Every single text, item, block, entity can have its own `offsetX` and `offsetY` value. 
 
-<!--TODO: Make an explanation to section inherits too-->
+It works by adding to the section's value. The section option inheritance is explained in more detail at [Theming](/sections/theming)
 
 ## Rows and Elements
 
