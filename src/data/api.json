@@ -28,104 +28,6 @@
         }
       },
       {
-        "name": "color",
-        "path": "lh.color",
-        "description": "",
-        "kind": "namespace",
-        "children": [
-          {
-            "name": "from",
-            "path": "lh.color.from",
-            "description": "Convert a Color to a packed ARGB integer.",
-            "kind": "function",
-            "parameters": [
-              {
-                "name": "value",
-                "description": "Color to convert",
-                "optional": false,
-                "type": {
-                  "kind": "reference",
-                  "id": "Color"
-                }
-              }
-            ],
-            "returnType": {
-              "kind": "reference",
-              "id": "Color"
-            }
-          },
-          {
-            "name": "fromRgb",
-            "path": "lh.color.fromRgb",
-            "description": "Create an opaque Color from a packed RGB integer; upper bits are ignored.",
-            "kind": "function",
-            "parameters": [
-              {
-                "name": "value",
-                "description": "Packed RGB integer (0xRRGGBB)",
-                "optional": false,
-                "type": {
-                  "kind": "primitive",
-                  "name": "integer"
-                }
-              }
-            ],
-            "returnType": {
-              "kind": "reference",
-              "id": "Color"
-            }
-          },
-          {
-            "name": "rgb",
-            "path": "lh.color.rgb",
-            "description": "Pack byte channels into an ARGB integer; omitted alpha is 255.",
-            "kind": "function",
-            "parameters": [
-              {
-                "name": "r",
-                "description": "Red channel (0 to 255)",
-                "optional": false,
-                "type": {
-                  "kind": "primitive",
-                  "name": "integer"
-                }
-              },
-              {
-                "name": "g",
-                "description": "Green channel (0 to 255)",
-                "optional": false,
-                "type": {
-                  "kind": "primitive",
-                  "name": "integer"
-                }
-              },
-              {
-                "name": "b",
-                "description": "Blue channel (0 to 255)",
-                "optional": false,
-                "type": {
-                  "kind": "primitive",
-                  "name": "integer"
-                }
-              },
-              {
-                "name": "a",
-                "description": "Alpha channel (0 to 255); defaults to 255",
-                "optional": true,
-                "type": {
-                  "kind": "primitive",
-                  "name": "integer"
-                }
-              }
-            ],
-            "returnType": {
-              "kind": "reference",
-              "id": "Color"
-            }
-          }
-        ]
-      },
-      {
         "name": "display",
         "path": "lh.display",
         "description": "",
@@ -152,9 +54,9 @@
             }
           },
           {
-            "name": "isChatOn",
-            "path": "lh.display.isChatOn",
-            "description": "Whether the chat is on",
+            "name": "isChatOpen",
+            "path": "lh.display.isChatOpen",
+            "description": "Whether the chat is open",
             "kind": "property",
             "type": {
               "kind": "primitive",
@@ -162,9 +64,9 @@
             }
           },
           {
-            "name": "isF3On",
-            "path": "lh.display.isF3On",
-            "description": "Whether the debug menu is on",
+            "name": "isF3Open",
+            "path": "lh.display.isF3Open",
+            "description": "Whether the debug menu is open",
             "kind": "property",
             "type": {
               "kind": "primitive",
@@ -175,6 +77,26 @@
             "name": "isHudHidden",
             "path": "lh.display.isHudHidden",
             "description": "Whether the hud is hidden",
+            "kind": "property",
+            "type": {
+              "kind": "primitive",
+              "name": "boolean"
+            }
+          },
+          {
+            "name": "isPlayerListOpen",
+            "path": "lh.display.isPlayerListOpen",
+            "description": "Whether the player list is visible",
+            "kind": "property",
+            "type": {
+              "kind": "primitive",
+              "name": "boolean"
+            }
+          },
+          {
+            "name": "isScreenOpen",
+            "path": "lh.display.isScreenOpen",
+            "description": "Whether a GUI screen is open, including chat and menus",
             "kind": "property",
             "type": {
               "kind": "primitive",
@@ -758,16 +680,25 @@
       {
         "name": "drawTexture",
         "path": "lh.drawTexture",
-        "description": "Draw a texture from Minecraft resources or the current hudpack.",
+        "description": "Draw a texture or a loaded Image.",
         "kind": "function",
         "parameters": [
           {
-            "name": "path",
-            "description": "Namespaced texture path or a path relative to the hudpack assets directory",
+            "name": "texture",
+            "description": "Texture path or Image",
             "optional": false,
             "type": {
-              "kind": "primitive",
-              "name": "string"
+              "kind": "union",
+              "alternatives": [
+                {
+                  "kind": "reference",
+                  "id": "TexturePath"
+                },
+                {
+                  "kind": "reference",
+                  "id": "Image"
+                }
+              ]
             }
           },
           {
@@ -964,6 +895,57 @@
         ]
       },
       {
+        "name": "fishing",
+        "path": "lh.fishing",
+        "description": "",
+        "kind": "namespace",
+        "children": [
+          {
+            "name": "hasCaught",
+            "path": "lh.fishing.hasCaught",
+            "description": "Whether a bite is active and the line can be reeled in for fishing loot. False without a bobber.",
+            "kind": "property",
+            "type": {
+              "kind": "primitive",
+              "name": "boolean"
+            }
+          },
+          {
+            "name": "hooked",
+            "path": "lh.fishing.hooked",
+            "description": "Entity attached to the fishing hook, or nil if none.",
+            "kind": "property",
+            "type": {
+              "kind": "optional",
+              "element": {
+                "kind": "reference",
+                "id": "Entity"
+              }
+            }
+          },
+          {
+            "name": "isCast",
+            "path": "lh.fishing.isCast",
+            "description": "Whether the local player has an active fishing bobber.",
+            "kind": "property",
+            "type": {
+              "kind": "primitive",
+              "name": "boolean"
+            }
+          },
+          {
+            "name": "isOpenWater",
+            "path": "lh.fishing.isOpenWater",
+            "description": "Whether the bobber is in water that currently passes the vanilla open-water block check for treasure. Uses client-side blocks. False without a bobber.",
+            "kind": "property",
+            "type": {
+              "kind": "primitive",
+              "name": "boolean"
+            }
+          }
+        ]
+      },
+      {
         "name": "getBlockAt",
         "path": "lh.getBlockAt",
         "description": "Get the block at absolute, ~, or ^ coordinates.",
@@ -1020,6 +1002,50 @@
               "name": "string"
             }
           ]
+        }
+      },
+      {
+        "name": "getPlayers",
+        "path": "lh.getPlayers",
+        "description": "Players loaded in the client world, including the local player when loaded. Returns an empty list without a world.",
+        "kind": "function",
+        "parameters": [],
+        "returnType": {
+          "kind": "list",
+          "element": {
+            "kind": "reference",
+            "id": "Player"
+          }
+        }
+      },
+      {
+        "name": "getStat",
+        "path": "lh.getStat",
+        "description": "Read a local player statistic by category and registry ID. Use the custom category for general statistics. Returns the raw Minecraft value (e.g. centimeters for walk_one_cm), 0 before the server sends a value. While queried, values are refreshed from the server at most once every five seconds.",
+        "kind": "function",
+        "parameters": [
+          {
+            "name": "category",
+            "description": "Statistic category",
+            "optional": false,
+            "type": {
+              "kind": "primitive",
+              "name": "string"
+            }
+          },
+          {
+            "name": "id",
+            "description": "Registry ID for the statistic category",
+            "optional": false,
+            "type": {
+              "kind": "primitive",
+              "name": "string"
+            }
+          }
+        ],
+        "returnType": {
+          "kind": "primitive",
+          "name": "integer"
         }
       },
       {
@@ -1181,9 +1207,30 @@
         ]
       },
       {
+        "name": "loadTexture",
+        "path": "lh.loadTexture",
+        "description": "Load a PNG from Minecraft resources or the current hudpack as an Image.",
+        "kind": "function",
+        "parameters": [
+          {
+            "name": "path",
+            "description": "Texture to load",
+            "optional": false,
+            "type": {
+              "kind": "reference",
+              "id": "TexturePath"
+            }
+          }
+        ],
+        "returnType": {
+          "kind": "reference",
+          "id": "Image"
+        }
+      },
+      {
         "name": "measureText",
         "path": "lh.measureText",
-        "description": "Measure text without drawing. Returns width and height in local GUI units, excluding shadow.",
+        "description": "Measure text without drawing. Returns width first and height second in local GUI units, excluding shadow.",
         "kind": "function",
         "parameters": [
           {
@@ -1206,9 +1253,19 @@
           }
         ],
         "returnType": {
-          "kind": "reference",
-          "id": "TextDimensions"
-        }
+          "kind": "primitive",
+          "name": "number"
+        },
+        "returnTypes": [
+          {
+            "kind": "primitive",
+            "name": "number"
+          },
+          {
+            "kind": "primitive",
+            "name": "number"
+          }
+        ]
       },
       {
         "name": "newline",
@@ -1444,337 +1501,12 @@
       {
         "name": "player",
         "path": "lh.player",
-        "description": "",
-        "kind": "namespace",
-        "children": [
-          {
-            "name": "armor",
-            "path": "lh.player.armor",
-            "description": "",
-            "kind": "namespace",
-            "children": [
-              {
-                "name": "knockbackResistance",
-                "path": "lh.player.armor.knockbackResistance",
-                "description": "Knockback resistance",
-                "kind": "property",
-                "type": {
-                  "kind": "primitive",
-                  "name": "number"
-                }
-              },
-              {
-                "name": "toughness",
-                "path": "lh.player.armor.toughness",
-                "description": "Armor toughness attribute",
-                "kind": "property",
-                "type": {
-                  "kind": "primitive",
-                  "name": "number"
-                }
-              },
-              {
-                "name": "value",
-                "path": "lh.player.armor.value",
-                "description": "Armor attribute",
-                "kind": "property",
-                "type": {
-                  "kind": "primitive",
-                  "name": "number"
-                }
-              }
-            ]
-          },
-          {
-            "name": "canSleep",
-            "path": "lh.player.canSleep",
-            "description": "Whether it is night or thundering. Not 100% accurate.",
-            "kind": "property",
-            "type": {
-              "kind": "primitive",
-              "name": "boolean"
-            }
-          },
-          {
-            "name": "effects",
-            "path": "lh.player.effects",
-            "description": "Active status effects keyed by namespaced ID",
-            "kind": "property",
-            "type": {
-              "kind": "map",
-              "key": {
-                "kind": "reference",
-                "id": "StatusEffectId"
-              },
-              "value": {
-                "kind": "reference",
-                "id": "StatusEffect"
-              }
-            }
-          },
-          {
-            "name": "flying",
-            "path": "lh.player.flying",
-            "description": "Whether the character is flying",
-            "kind": "property",
-            "type": {
-              "kind": "primitive",
-              "name": "boolean"
-            }
-          },
-          {
-            "name": "gamemode",
-            "path": "lh.player.gamemode",
-            "description": "Current game mode",
-            "kind": "property",
-            "type": {
-              "kind": "primitive",
-              "name": "string"
-            }
-          },
-          {
-            "name": "health",
-            "path": "lh.player.health",
-            "description": "Current health",
-            "kind": "property",
-            "type": {
-              "kind": "primitive",
-              "name": "integer"
-            }
-          },
-          {
-            "name": "hunger",
-            "path": "lh.player.hunger",
-            "description": "",
-            "kind": "namespace",
-            "children": [
-              {
-                "name": "food",
-                "path": "lh.player.hunger.food",
-                "description": "Food level",
-                "kind": "property",
-                "type": {
-                  "kind": "primitive",
-                  "name": "number"
-                }
-              },
-              {
-                "name": "saturation",
-                "path": "lh.player.hunger.saturation",
-                "description": "Saturation level",
-                "kind": "property",
-                "type": {
-                  "kind": "primitive",
-                  "name": "number"
-                }
-              }
-            ]
-          },
-          {
-            "name": "id",
-            "path": "lh.player.id",
-            "description": "Namespaced player entity type",
-            "kind": "property",
-            "type": {
-              "kind": "reference",
-              "id": "EntityTypeId"
-            }
-          },
-          {
-            "name": "lastDeath",
-            "path": "lh.player.lastDeath",
-            "description": "Last observed death in the current connection, or nil before dying. Survives respawns, dimension changes and profile reloads; resets on reconnect.",
-            "kind": "property",
-            "type": {
-              "kind": "optional",
-              "element": {
-                "kind": "reference",
-                "id": "Death"
-              }
-            }
-          },
-          {
-            "name": "maxHealth",
-            "path": "lh.player.maxHealth",
-            "description": "Maximum health",
-            "kind": "property",
-            "type": {
-              "kind": "primitive",
-              "name": "integer"
-            }
-          },
-          {
-            "name": "name",
-            "path": "lh.player.name",
-            "description": "Player display name",
-            "kind": "property",
-            "type": {
-              "kind": "primitive",
-              "name": "string"
-            }
-          },
-          {
-            "name": "onGround",
-            "path": "lh.player.onGround",
-            "description": "Whether the character is on the ground",
-            "kind": "property",
-            "type": {
-              "kind": "primitive",
-              "name": "boolean"
-            }
-          },
-          {
-            "name": "riding",
-            "path": "lh.player.riding",
-            "description": "Entity the player is riding, or nil",
-            "kind": "property",
-            "type": {
-              "kind": "optional",
-              "element": {
-                "kind": "reference",
-                "id": "Entity"
-              }
-            }
-          },
-          {
-            "name": "sneakHeld",
-            "path": "lh.player.sneakHeld",
-            "description": "Whether the sneak key is held or toggled",
-            "kind": "property",
-            "type": {
-              "kind": "primitive",
-              "name": "boolean"
-            }
-          },
-          {
-            "name": "sneaking",
-            "path": "lh.player.sneaking",
-            "description": "Whether the character is sneaking",
-            "kind": "property",
-            "type": {
-              "kind": "primitive",
-              "name": "boolean"
-            }
-          },
-          {
-            "name": "sprintHeld",
-            "path": "lh.player.sprintHeld",
-            "description": "Whether the sprint key is held or toggled",
-            "kind": "property",
-            "type": {
-              "kind": "primitive",
-              "name": "boolean"
-            }
-          },
-          {
-            "name": "sprinting",
-            "path": "lh.player.sprinting",
-            "description": "Whether the character is sprinting",
-            "kind": "property",
-            "type": {
-              "kind": "primitive",
-              "name": "boolean"
-            }
-          },
-          {
-            "name": "swimming",
-            "path": "lh.player.swimming",
-            "description": "Whether the character is swimming",
-            "kind": "property",
-            "type": {
-              "kind": "primitive",
-              "name": "boolean"
-            }
-          },
-          {
-            "name": "username",
-            "path": "lh.player.username",
-            "description": "Account username",
-            "kind": "property",
-            "type": {
-              "kind": "primitive",
-              "name": "string"
-            }
-          },
-          {
-            "name": "uuid",
-            "path": "lh.player.uuid",
-            "description": "Player UUID",
-            "kind": "property",
-            "type": {
-              "kind": "primitive",
-              "name": "string"
-            }
-          },
-          {
-            "name": "x",
-            "path": "lh.player.x",
-            "description": "X coordinate",
-            "kind": "property",
-            "type": {
-              "kind": "primitive",
-              "name": "number"
-            }
-          },
-          {
-            "name": "xp",
-            "path": "lh.player.xp",
-            "description": "",
-            "kind": "namespace",
-            "children": [
-              {
-                "name": "level",
-                "path": "lh.player.xp.level",
-                "description": "Experience level",
-                "kind": "property",
-                "type": {
-                  "kind": "primitive",
-                  "name": "integer"
-                }
-              },
-              {
-                "name": "progress",
-                "path": "lh.player.xp.progress",
-                "description": "Progress toward the next level",
-                "kind": "property",
-                "type": {
-                  "kind": "primitive",
-                  "name": "number"
-                }
-              },
-              {
-                "name": "total",
-                "path": "lh.player.xp.total",
-                "description": "Total experience points",
-                "kind": "property",
-                "type": {
-                  "kind": "primitive",
-                  "name": "integer"
-                }
-              }
-            ]
-          },
-          {
-            "name": "y",
-            "path": "lh.player.y",
-            "description": "Y coordinate",
-            "kind": "property",
-            "type": {
-              "kind": "primitive",
-              "name": "number"
-            }
-          },
-          {
-            "name": "z",
-            "path": "lh.player.z",
-            "description": "Z coordinate",
-            "kind": "property",
-            "type": {
-              "kind": "primitive",
-              "name": "number"
-            }
-          }
-        ]
+        "description": "The current local player. Fields follow the client player across respawns.",
+        "kind": "property",
+        "type": {
+          "kind": "reference",
+          "id": "LocalPlayer"
+        }
       },
       {
         "name": "pos",
@@ -2147,6 +1879,19 @@
             }
           },
           {
+            "name": "mods",
+            "path": "lh.session.mods",
+            "description": "Mods loaded by Fabric Loader on the client",
+            "kind": "property",
+            "type": {
+              "kind": "list",
+              "element": {
+                "kind": "reference",
+                "id": "Mod"
+              }
+            }
+          },
+          {
             "name": "multiplayer",
             "path": "lh.session.multiplayer",
             "description": "Whether it's multiplayer",
@@ -2383,6 +2128,16 @@
         "description": "",
         "kind": "namespace",
         "children": [
+          {
+            "name": "canSleep",
+            "path": "lh.time.canSleep",
+            "description": "Whether it is night or thundering",
+            "kind": "property",
+            "type": {
+              "kind": "primitive",
+              "name": "boolean"
+            }
+          },
           {
             "name": "day",
             "path": "lh.time.day",
@@ -2982,6 +2737,10 @@
         "alternatives": [
           {
             "kind": "reference",
+            "id": "ChatRunLua"
+          },
+          {
+            "kind": "reference",
             "id": "ChatOpenUrl"
           },
           {
@@ -3139,6 +2898,31 @@
           "type": {
             "kind": "primitive",
             "name": "string"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ChatRunLua",
+      "name": "ChatRunLua",
+      "kind": "input",
+      "fields": [
+        {
+          "name": "action",
+          "description": "Run a local Lua function",
+          "optional": false,
+          "type": {
+            "kind": "literal",
+            "value": "run_lua"
+          }
+        },
+        {
+          "name": "callback",
+          "description": "Called without arguments on each click",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "function"
           }
         }
       ]
@@ -3606,7 +3390,7 @@
       "id": "Color",
       "name": "Color",
       "kind": "alias",
-      "description": "Packed ARGB integer (0xAARRGGBB) or a 6-digit RGB / 8-digit ARGB hex string with an optional #. Six-digit strings are opaque. Integer alpha is always read from the top byte.",
+      "description": "Packed ARGB integer (0xAARRGGBB) or a 6-digit RGB / 8-digit ARGB hex string with an optional #. Use 'transparent' for a fully transparent color. Six-digit strings are opaque. Integer alpha is always read from the top byte.",
       "type": {
         "kind": "union",
         "alternatives": [
@@ -3619,6 +3403,16 @@
             "name": "integer"
           }
         ]
+      }
+    },
+    {
+      "id": "CustomStatId",
+      "name": "CustomStatId",
+      "kind": "alias",
+      "description": "Namespaced custom statistic ID, such as minecraft:walk_one_cm.",
+      "type": {
+        "kind": "primitive",
+        "name": "string"
       }
     },
     {
@@ -3775,7 +3569,58 @@
       "id": "Entity",
       "kind": "model",
       "name": "Entity",
+      "methods": [
+        {
+          "name": "asPlayer",
+          "description": "This entity as a Player, or nil if it is not a client-side player",
+          "parameters": [],
+          "returnType": {
+            "kind": "optional",
+            "element": {
+              "kind": "reference",
+              "id": "Player"
+            }
+          }
+        },
+        {
+          "name": "distanceTo",
+          "description": "Straight-line distance to another entity in blocks",
+          "parameters": [
+            {
+              "name": "entity",
+              "description": "Target entity",
+              "optional": false,
+              "type": {
+                "kind": "union",
+                "alternatives": [
+                  {
+                    "kind": "reference",
+                    "id": "Entity"
+                  },
+                  {
+                    "kind": "reference",
+                    "id": "EntityInput"
+                  }
+                ]
+              }
+            }
+          ],
+          "returnType": {
+            "kind": "primitive",
+            "name": "number"
+          }
+        }
+      ],
       "fields": [
+        {
+          "name": "armor",
+          "description": "Client-observed armor attributes, or nil for non-living entities",
+          "optional": true,
+          "type": {
+            "kind": "reference",
+            "id": "EntityArmor"
+          }
+        },
         {
           "name": "effects",
           "description": "Active status effects keyed by namespaced ID",
@@ -3799,6 +3644,15 @@
           "type": {
             "kind": "reference",
             "id": "EntityEquipment"
+          }
+        },
+        {
+          "name": "gliding",
+          "description": "Whether a living entity is elytra-gliding",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "boolean"
           }
         },
         {
@@ -3865,12 +3719,48 @@
           }
         },
         {
+          "name": "onGround",
+          "description": "Whether the entity is on the ground",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "boolean"
+          }
+        },
+        {
           "name": "riding",
           "description": "Entity this entity is riding, or nil",
           "optional": true,
           "type": {
             "kind": "reference",
             "id": "Entity"
+          }
+        },
+        {
+          "name": "sneaking",
+          "description": "Whether the entity is sneaking",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "boolean"
+          }
+        },
+        {
+          "name": "sprinting",
+          "description": "Whether the entity is sprinting",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "boolean"
+          }
+        },
+        {
+          "name": "swimming",
+          "description": "Whether the entity is swimming",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "boolean"
           }
         },
         {
@@ -3903,6 +3793,40 @@
         {
           "name": "z",
           "description": "Z coordinate",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "number"
+          }
+        }
+      ]
+    },
+    {
+      "id": "EntityArmor",
+      "kind": "model",
+      "name": "EntityArmor",
+      "fields": [
+        {
+          "name": "knockbackResistance",
+          "description": "Knockback resistance attribute",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "number"
+          }
+        },
+        {
+          "name": "toughness",
+          "description": "Armor toughness attribute",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "number"
+          }
+        },
+        {
+          "name": "value",
+          "description": "Armor attribute",
           "optional": false,
           "type": {
             "kind": "primitive",
@@ -4541,6 +4465,179 @@
       ]
     },
     {
+      "id": "Image",
+      "kind": "model",
+      "name": "Image",
+      "methods": [
+        {
+          "name": "getPixel",
+          "description": "Return the packed ARGB integer at a zero-based pixel coordinate within this image.",
+          "parameters": [
+            {
+              "name": "x",
+              "description": "Pixel X from the left edge",
+              "optional": false,
+              "type": {
+                "kind": "primitive",
+                "name": "integer"
+              }
+            },
+            {
+              "name": "y",
+              "description": "Pixel Y from the top edge",
+              "optional": false,
+              "type": {
+                "kind": "primitive",
+                "name": "integer"
+              }
+            }
+          ],
+          "returnType": {
+            "kind": "reference",
+            "id": "Color"
+          }
+        },
+        {
+          "name": "subImage",
+          "description": "Return a cropped Image. Coordinates are zero-based from the top-left of this image. The rectangle must fit inside the image and have positive dimensions.",
+          "parameters": [
+            {
+              "name": "x",
+              "description": "Left edge in pixels",
+              "optional": false,
+              "type": {
+                "kind": "primitive",
+                "name": "integer"
+              }
+            },
+            {
+              "name": "y",
+              "description": "Top edge in pixels",
+              "optional": false,
+              "type": {
+                "kind": "primitive",
+                "name": "integer"
+              }
+            },
+            {
+              "name": "width",
+              "description": "Crop width in pixels",
+              "optional": false,
+              "type": {
+                "kind": "primitive",
+                "name": "integer"
+              }
+            },
+            {
+              "name": "height",
+              "description": "Crop height in pixels",
+              "optional": false,
+              "type": {
+                "kind": "primitive",
+                "name": "integer"
+              }
+            }
+          ],
+          "returnType": {
+            "kind": "reference",
+            "id": "Image"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "averageColor",
+          "description": "Packed ARGB with average alpha and alpha-weighted RGB",
+          "optional": false,
+          "type": {
+            "kind": "reference",
+            "id": "Color"
+          }
+        },
+        {
+          "name": "height",
+          "description": "Image height in pixels",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "integer"
+          }
+        },
+        {
+          "name": "width",
+          "description": "Image width in pixels",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "integer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ItemDurability",
+      "kind": "model",
+      "name": "ItemDurability",
+      "fields": [
+        {
+          "name": "damage",
+          "description": "Current item damage",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "integer"
+          }
+        },
+        {
+          "name": "damageLeft",
+          "description": "Remaining durability",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "integer"
+          }
+        },
+        {
+          "name": "maxDamage",
+          "description": "Maximum durability",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "integer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ItemDurabilityInput",
+      "kind": "input",
+      "name": "ItemDurabilityInput",
+      "model": {
+        "kind": "reference",
+        "id": "ItemDurability"
+      },
+      "fields": [
+        {
+          "name": "damage",
+          "description": "Current item damage",
+          "optional": true,
+          "type": {
+            "kind": "primitive",
+            "name": "integer"
+          }
+        },
+        {
+          "name": "damageLeft",
+          "description": "Remaining durability",
+          "optional": true,
+          "type": {
+            "kind": "primitive",
+            "name": "integer"
+          }
+        }
+      ]
+    },
+    {
       "id": "ItemId",
       "name": "ItemId",
       "kind": "alias",
@@ -4556,15 +4653,6 @@
       "name": "ItemStack",
       "fields": [
         {
-          "name": "breakable",
-          "description": "Whether this stack can take durability damage",
-          "optional": false,
-          "type": {
-            "kind": "primitive",
-            "name": "boolean"
-          }
-        },
-        {
           "name": "count",
           "description": "Stack count; defaults to 1 for input tables",
           "optional": false,
@@ -4574,21 +4662,12 @@
           }
         },
         {
-          "name": "damage",
-          "description": "Current item damage, or -1 if unbreakable",
-          "optional": false,
+          "name": "durability",
+          "description": "Durability, or nil if this stack cannot take durability damage",
+          "optional": true,
           "type": {
-            "kind": "primitive",
-            "name": "integer"
-          }
-        },
-        {
-          "name": "damageLeft",
-          "description": "Remaining durability, or -1 if unbreakable",
-          "optional": false,
-          "type": {
-            "kind": "primitive",
-            "name": "integer"
+            "kind": "reference",
+            "id": "ItemDurability"
           }
         },
         {
@@ -4635,15 +4714,6 @@
           }
         },
         {
-          "name": "maxDamage",
-          "description": "Maximum durability, or -1 if unbreakable",
-          "optional": false,
-          "type": {
-            "kind": "primitive",
-            "name": "integer"
-          }
-        },
-        {
           "name": "name",
           "description": "Localized item name",
           "optional": false,
@@ -4673,21 +4743,21 @@
           }
         },
         {
-          "name": "damage",
-          "description": "Current item damage, or -1 if unbreakable",
+          "name": "durability",
+          "description": "Durability, or nil if this stack cannot take durability damage",
           "optional": true,
           "type": {
-            "kind": "primitive",
-            "name": "integer"
-          }
-        },
-        {
-          "name": "damageLeft",
-          "description": "Remaining durability, or -1 if unbreakable",
-          "optional": true,
-          "type": {
-            "kind": "primitive",
-            "name": "integer"
+            "kind": "union",
+            "alternatives": [
+              {
+                "kind": "reference",
+                "id": "ItemDurability"
+              },
+              {
+                "kind": "reference",
+                "id": "ItemDurabilityInput"
+              }
+            ]
           }
         },
         {
@@ -4732,6 +4802,15 @@
       "kind": "model",
       "name": "Keybind",
       "fields": [
+        {
+          "name": "active",
+          "description": "Whether Minecraft considers the binding pressed, including when toggled on",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "boolean"
+          }
+        },
         {
           "name": "categoryId",
           "description": "Minecraft category ID or legacy category translation key",
@@ -4817,6 +4896,296 @@
       }
     },
     {
+      "id": "LocalPlayer",
+      "kind": "model",
+      "name": "LocalPlayer",
+      "methods": [
+        {
+          "name": "asPlayer",
+          "description": "This entity as a Player, or nil if it is not a client-side player",
+          "parameters": [],
+          "returnType": {
+            "kind": "optional",
+            "element": {
+              "kind": "reference",
+              "id": "Player"
+            }
+          }
+        },
+        {
+          "name": "distanceTo",
+          "description": "Straight-line distance to another entity in blocks",
+          "parameters": [
+            {
+              "name": "entity",
+              "description": "Target entity",
+              "optional": false,
+              "type": {
+                "kind": "union",
+                "alternatives": [
+                  {
+                    "kind": "reference",
+                    "id": "Entity"
+                  },
+                  {
+                    "kind": "reference",
+                    "id": "EntityInput"
+                  }
+                ]
+              }
+            }
+          ],
+          "returnType": {
+            "kind": "primitive",
+            "name": "number"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "armor",
+          "description": "Client-observed armor attributes, or nil for non-living entities",
+          "optional": true,
+          "type": {
+            "kind": "reference",
+            "id": "EntityArmor"
+          }
+        },
+        {
+          "name": "effects",
+          "description": "Active status effects keyed by namespaced ID",
+          "optional": false,
+          "type": {
+            "kind": "map",
+            "key": {
+              "kind": "reference",
+              "id": "StatusEffectId"
+            },
+            "value": {
+              "kind": "reference",
+              "id": "StatusEffect"
+            }
+          }
+        },
+        {
+          "name": "equipment",
+          "description": "Equipment slots, or nil for non-living entities",
+          "optional": true,
+          "type": {
+            "kind": "reference",
+            "id": "EntityEquipment"
+          }
+        },
+        {
+          "name": "flying",
+          "description": "Whether flight from player abilities is active",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "boolean"
+          }
+        },
+        {
+          "name": "gamemode",
+          "description": "Game mode from the player list, or nil if unavailable",
+          "optional": true,
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        },
+        {
+          "name": "gliding",
+          "description": "Whether a living entity is elytra-gliding",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "boolean"
+          }
+        },
+        {
+          "name": "health",
+          "description": "Current health, or 0 for non-living entities",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "integer"
+          }
+        },
+        {
+          "name": "horse",
+          "description": "Horse-family properties, or nil for other entities",
+          "optional": true,
+          "type": {
+            "kind": "reference",
+            "id": "Horse"
+          }
+        },
+        {
+          "name": "hunger",
+          "description": "Current hunger",
+          "optional": false,
+          "type": {
+            "kind": "reference",
+            "id": "PlayerHunger"
+          }
+        },
+        {
+          "name": "id",
+          "description": "Namespaced entity type",
+          "optional": false,
+          "type": {
+            "kind": "reference",
+            "id": "EntityTypeId"
+          }
+        },
+        {
+          "name": "isBaby",
+          "description": "Whether the entity is a baby",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "boolean"
+          }
+        },
+        {
+          "name": "isLiving",
+          "description": "Whether the entity is a living entity",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "boolean"
+          }
+        },
+        {
+          "name": "lastDeath",
+          "description": "Last observed death in the current connection, or nil before dying. Survives respawns, dimension changes and profile reloads; resets on reconnect.",
+          "optional": true,
+          "type": {
+            "kind": "reference",
+            "id": "Death"
+          }
+        },
+        {
+          "name": "maxHealth",
+          "description": "Maximum health, or 0 for non-living entities",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "integer"
+          }
+        },
+        {
+          "name": "name",
+          "description": "Localized display name",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        },
+        {
+          "name": "onGround",
+          "description": "Whether the entity is on the ground",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "boolean"
+          }
+        },
+        {
+          "name": "riding",
+          "description": "Entity this entity is riding, or nil",
+          "optional": true,
+          "type": {
+            "kind": "reference",
+            "id": "Entity"
+          }
+        },
+        {
+          "name": "sneaking",
+          "description": "Whether the entity is sneaking",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "boolean"
+          }
+        },
+        {
+          "name": "sprinting",
+          "description": "Whether the entity is sprinting",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "boolean"
+          }
+        },
+        {
+          "name": "swimming",
+          "description": "Whether the entity is swimming",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "boolean"
+          }
+        },
+        {
+          "name": "username",
+          "description": "Account username",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        },
+        {
+          "name": "uuid",
+          "description": "World entity UUID",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        },
+        {
+          "name": "x",
+          "description": "X coordinate",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "number"
+          }
+        },
+        {
+          "name": "xp",
+          "description": "Current experience",
+          "optional": false,
+          "type": {
+            "kind": "reference",
+            "id": "PlayerExperience"
+          }
+        },
+        {
+          "name": "y",
+          "description": "Y coordinate",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "number"
+          }
+        },
+        {
+          "name": "z",
+          "description": "Z coordinate",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "number"
+          }
+        }
+      ]
+    },
+    {
       "id": "MeasureTextOptions",
       "name": "MeasureTextOptions",
       "kind": "input",
@@ -4828,6 +5197,61 @@
           "type": {
             "kind": "primitive",
             "name": "number"
+          }
+        }
+      ]
+    },
+    {
+      "id": "Mod",
+      "kind": "model",
+      "name": "Mod",
+      "fields": [
+        {
+          "name": "authors",
+          "description": "Mod author names",
+          "optional": false,
+          "type": {
+            "kind": "list",
+            "element": {
+              "kind": "primitive",
+              "name": "string"
+            }
+          }
+        },
+        {
+          "name": "description",
+          "description": "Mod description, or an empty string if omitted",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        },
+        {
+          "name": "id",
+          "description": "Mod ID",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        },
+        {
+          "name": "name",
+          "description": "Mod display name",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        },
+        {
+          "name": "version",
+          "description": "Mod version",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "string"
           }
         }
       ]
@@ -4871,6 +5295,319 @@
           "type": {
             "kind": "primitive",
             "name": "integer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "Player",
+      "kind": "model",
+      "name": "Player",
+      "methods": [
+        {
+          "name": "asPlayer",
+          "description": "This entity as a Player, or nil if it is not a client-side player",
+          "parameters": [],
+          "returnType": {
+            "kind": "optional",
+            "element": {
+              "kind": "reference",
+              "id": "Player"
+            }
+          }
+        },
+        {
+          "name": "distanceTo",
+          "description": "Straight-line distance to another entity in blocks",
+          "parameters": [
+            {
+              "name": "entity",
+              "description": "Target entity",
+              "optional": false,
+              "type": {
+                "kind": "union",
+                "alternatives": [
+                  {
+                    "kind": "reference",
+                    "id": "Entity"
+                  },
+                  {
+                    "kind": "reference",
+                    "id": "EntityInput"
+                  }
+                ]
+              }
+            }
+          ],
+          "returnType": {
+            "kind": "primitive",
+            "name": "number"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "name": "armor",
+          "description": "Client-observed armor attributes, or nil for non-living entities",
+          "optional": true,
+          "type": {
+            "kind": "reference",
+            "id": "EntityArmor"
+          }
+        },
+        {
+          "name": "effects",
+          "description": "Active status effects keyed by namespaced ID",
+          "optional": false,
+          "type": {
+            "kind": "map",
+            "key": {
+              "kind": "reference",
+              "id": "StatusEffectId"
+            },
+            "value": {
+              "kind": "reference",
+              "id": "StatusEffect"
+            }
+          }
+        },
+        {
+          "name": "equipment",
+          "description": "Equipment slots, or nil for non-living entities",
+          "optional": true,
+          "type": {
+            "kind": "reference",
+            "id": "EntityEquipment"
+          }
+        },
+        {
+          "name": "gamemode",
+          "description": "Game mode from the player list, or nil if unavailable",
+          "optional": true,
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        },
+        {
+          "name": "gliding",
+          "description": "Whether a living entity is elytra-gliding",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "boolean"
+          }
+        },
+        {
+          "name": "health",
+          "description": "Current health, or 0 for non-living entities",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "integer"
+          }
+        },
+        {
+          "name": "horse",
+          "description": "Horse-family properties, or nil for other entities",
+          "optional": true,
+          "type": {
+            "kind": "reference",
+            "id": "Horse"
+          }
+        },
+        {
+          "name": "id",
+          "description": "Namespaced entity type",
+          "optional": false,
+          "type": {
+            "kind": "reference",
+            "id": "EntityTypeId"
+          }
+        },
+        {
+          "name": "isBaby",
+          "description": "Whether the entity is a baby",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "boolean"
+          }
+        },
+        {
+          "name": "isLiving",
+          "description": "Whether the entity is a living entity",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "boolean"
+          }
+        },
+        {
+          "name": "maxHealth",
+          "description": "Maximum health, or 0 for non-living entities",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "integer"
+          }
+        },
+        {
+          "name": "name",
+          "description": "Localized display name",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        },
+        {
+          "name": "onGround",
+          "description": "Whether the entity is on the ground",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "boolean"
+          }
+        },
+        {
+          "name": "riding",
+          "description": "Entity this entity is riding, or nil",
+          "optional": true,
+          "type": {
+            "kind": "reference",
+            "id": "Entity"
+          }
+        },
+        {
+          "name": "sneaking",
+          "description": "Whether the entity is sneaking",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "boolean"
+          }
+        },
+        {
+          "name": "sprinting",
+          "description": "Whether the entity is sprinting",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "boolean"
+          }
+        },
+        {
+          "name": "swimming",
+          "description": "Whether the entity is swimming",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "boolean"
+          }
+        },
+        {
+          "name": "username",
+          "description": "Account username",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        },
+        {
+          "name": "uuid",
+          "description": "World entity UUID",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        },
+        {
+          "name": "x",
+          "description": "X coordinate",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "number"
+          }
+        },
+        {
+          "name": "y",
+          "description": "Y coordinate",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "number"
+          }
+        },
+        {
+          "name": "z",
+          "description": "Z coordinate",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "number"
+          }
+        }
+      ]
+    },
+    {
+      "id": "PlayerExperience",
+      "kind": "model",
+      "name": "PlayerExperience",
+      "fields": [
+        {
+          "name": "level",
+          "description": "Experience level",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "integer"
+          }
+        },
+        {
+          "name": "progress",
+          "description": "Progress toward the next level",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "number"
+          }
+        },
+        {
+          "name": "total",
+          "description": "Total experience points",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "integer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "PlayerHunger",
+      "kind": "model",
+      "name": "PlayerHunger",
+      "fields": [
+        {
+          "name": "food",
+          "description": "Food level",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "integer"
+          }
+        },
+        {
+          "name": "saturation",
+          "description": "Saturation level",
+          "optional": false,
+          "type": {
+            "kind": "primitive",
+            "name": "number"
           }
         }
       ]
@@ -5648,31 +6385,6 @@
       ]
     },
     {
-      "id": "TextDimensions",
-      "kind": "model",
-      "name": "TextDimensions",
-      "fields": [
-        {
-          "name": "height",
-          "description": "Text height in local GUI units",
-          "optional": false,
-          "type": {
-            "kind": "primitive",
-            "name": "number"
-          }
-        },
-        {
-          "name": "width",
-          "description": "Text width in local GUI units",
-          "optional": false,
-          "type": {
-            "kind": "primitive",
-            "name": "number"
-          }
-        }
-      ]
-    },
-    {
       "id": "TextOptions",
       "name": "TextOptions",
       "kind": "input",
@@ -5857,7 +6569,7 @@
         },
         {
           "name": "region",
-          "description": "Canvas-only source rectangle",
+          "description": "Canvas-only source rectangle relative to the supplied image",
           "optional": true,
           "type": {
             "kind": "reference",
@@ -5892,6 +6604,16 @@
           }
         }
       ]
+    },
+    {
+      "id": "TexturePath",
+      "name": "TexturePath",
+      "kind": "alias",
+      "description": "Namespaced Minecraft resource path or path relative to the current hudpack's assets directory",
+      "type": {
+        "kind": "primitive",
+        "name": "string"
+      }
     },
     {
       "id": "TextureRegion",
@@ -5991,6 +6713,14 @@
       "payloadType": {
         "kind": "reference",
         "id": "Error"
+      }
+    },
+    {
+      "name": "fishing-bite",
+      "description": "Runs once when a bite starts on the local player's line.",
+      "payloadType": {
+        "kind": "primitive",
+        "name": "nil"
       }
     },
     {
