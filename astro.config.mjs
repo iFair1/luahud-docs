@@ -48,6 +48,10 @@ export default defineConfig({
           items: [{ autogenerate: { directory: 'canvas' } }],
         },
         {
+          label: 'Addons',
+          items: [{ autogenerate: { directory: 'addons' } }],
+        },
+        {
           label: 'Reference',
           items: [
             { label: 'API', link: '/api/' },
