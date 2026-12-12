@@ -109,7 +109,7 @@ This is a literal texture, more low level. You may be able to draw a diamond as 
 
 `path` is the texture path. It can be in two ways:
 1. **Namespaced path:** `minecraft:textures/misc/pumpkinblur.png`
-2. **Relative path (for [Hudpacks](todo); no namespace):** `icons/x.png`
+2. **Relative path (for [Hudpacks](/miscellaneous/hudpacks/); no namespace):** `icons/x.png`
 
 `options` is [TextureOptions](/options/texture-options).
 
@@ -144,7 +144,7 @@ This is an actual, placed block.
 
 You can draw it with: `lh.drawBlock(block, options)`
 
-`block` is a [Block](/models/block), and `options` is [BlockOptions](/options/block-options)
+`block` is a [Block](/models/placed-block/), and `options` is [BlockOptions](/options/block-options)
 
 *Block options and drawing doesn't feel very complete (still somehow working) yet.*
 

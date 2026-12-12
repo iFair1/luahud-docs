@@ -61,7 +61,6 @@ export const typesById = new Map(api.types.map(type => [type.id, type]));
 // Editorial pages keep stable routes; other exported types get a generated page.
 const editorialTypePages: Record<string, string> = {
   Color: '/models/color/',
-  ColorInput: '/models/color-input/',
   Profile: '/models/profile/',
   Block: '/models/placed-block/',
   BlockInput: '/models/placed-block/#blockinput',
@@ -69,7 +68,7 @@ const editorialTypePages: Record<string, string> = {
   Keybind: '/models/keybind/',
   KeybindId: '/models/keybind/#keybindid',
   KeyId: '/models/keybind/#keyid',
-  VanillaHudElement: '/guides/vanilla-hud/#element-ids',
+  VanillaHudElement: '/miscellaneous/replacing-vanilla-elements/#element-ids',
   Entity: '/models/entity/',
   EntityInput: '/models/entity-input/',
   Horse: '/models/horse/',

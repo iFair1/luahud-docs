@@ -7,7 +7,7 @@ import TypeFields from '../../../components/api/TypeFields.astro';
 
 Options for `lh.section(options)`. Every field is optional. Each call starts with fresh defaults; it does not inherit the previous section’s options. Calling `lh.section()` is equivalent to starting with an empty table.
 
-Colors accept `"#RRGGBB"`, `"#AARRGGBB"`, an ARGB integer, or a [Color](/models/color/) value or [ColorInput](/models/color-input/) table. Six-digit strings are opaque; integers include alpha. See [Colors and Scale](/guides/colors-and-scale/).
+Colors accept RGB/ARGB hex strings or packed ARGB integers. See [Color](/models/color/) for the accepted formats. See [Theming](/sections/theming/) for section styling.
 
 ## Fields
 
@@ -40,4 +40,4 @@ lh.on("tick", function()
 end)
 ```
 
-Element options override section defaults for that draw call only. See [Sections](/guides/sections/) for layout and [Drawing Lifetime](/guides/drawing-lifetime/) for IDs, hiding, and timed output.
+Element options override section defaults for that draw call only. See [Sections](/sections/sections/) for layout and [Drawing Lifetime](/sections/drawing-lifetime/) for IDs, hiding, and timed output.

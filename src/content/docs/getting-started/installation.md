@@ -46,7 +46,7 @@ In Prism Launcher, you can also find the game directory by right-clicking the in
 ## Required mods
 Download versions of these mods that match your Minecraft version, and place their `.jar` files in `<minecraft directory>/mods/`:
 
-* [LuaHUD](https://modrinth.com/mod/luahud) (the mod itself)
+* [LuaHUD](https://www.curseforge.com/minecraft/mc-mods/luahud) (the mod itself)
 
 * [Fabric API](https://modrinth.com/mod/fabric-api)
 

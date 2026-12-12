@@ -29,4 +29,4 @@ Use `nineSlice = { left = 4, right = 4, top = 4, bottom = 4 }` to preserve the b
 
 Border sizes are non-negative source pixels. Left plus right must be less than the source width, and top plus bottom less than the source height, leaving a nonempty center. `region` and `nineSlice` cannot be combined.
 
-`width`, `height`, `region`, and `nineSlice` require a canvas. For ordinary section textures, use the existing icon scale and row layout described in [Items, Textures, and Entities](/guides/icons-and-models/).
+`width`, `height`, `region`, and `nineSlice` require a canvas. For ordinary section textures, use the existing icon scale and row layout described in [Textures](/basics/elements/#texture).

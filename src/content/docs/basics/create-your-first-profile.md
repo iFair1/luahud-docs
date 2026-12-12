@@ -6,7 +6,7 @@ sidebar:
 ---
 
 ## What is a Profile
-A profile is either a `.lua` file or a [Hudpack](todo). Profiles are updated and compiled once as soon as you make a change.
+A profile is either a `.lua` file or a [Hudpack](/miscellaneous/hudpacks/). Profiles are updated and compiled once as soon as you make a change.
 
 ## Create one
 - Click the **+ New** button on the GUI or create a new `.lua` file with your code editor.

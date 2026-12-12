@@ -45,10 +45,10 @@ Text starts with the canvas's `textColor` and `shadow` defaults. Canvas content 
 
 ## Position, clipping, and lifetime
 
-A standalone canvas uses the same `anchor`, `offsetX`, and `offsetY` rules as [sections](/guides/sections/). Positive offsets move inward from screen edges. The fixed canvas dimensions determine its anchored size; drawing outside them does not resize it.
+A standalone canvas uses the same `anchor`, `offsetX`, and `offsetY` rules as [sections](/sections/sections/). Positive offsets move inward from screen edges. The fixed canvas dimensions determine its anchored size; drawing outside them does not resize it.
 
 `clip` defaults to `true`, hiding anything outside the bounds. Use `clip = false` to allow overflow. `scale` defaults to `1` and scales the whole canvas, including its bounds and contents.
 
-Standalone canvases support `id`, `duration`, and `visible`. Without a duration, output is replaced when its callback next runs. A positive duration keeps it for that many seconds. IDs share the same replacement namespace as sections, so use distinct names for unrelated panels. `visible = false` with an ID removes the previous output with that ID. See [Drawing Lifetime](/guides/drawing-lifetime/) for callback ownership and clocks.
+Standalone canvases support `id`, `duration`, and `visible`. Without a duration, output is replaced when its callback next runs. A positive duration keeps it for that many seconds. IDs share the same replacement namespace as sections, so use distinct names for unrelated panels. `visible = false` with an ID removes the previous output with that ID. See [Drawing Lifetime](/sections/drawing-lifetime/) for callback ownership and clocks.
 
 Continue with [shapes and text](/canvas/shapes-and-text/), [textures](/canvas/textures/), or [canvases inside sections](/canvas/inline-canvases/). The full placement fields are listed in [CanvasOptions](/options/canvas-options/).

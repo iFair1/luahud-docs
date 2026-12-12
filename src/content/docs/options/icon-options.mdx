@@ -5,7 +5,7 @@ description: Options for drawing an item icon or texture, including scale, backg
 
 import TypeFields from '../../../components/api/TypeFields.astro';
 
-Options for `lh.drawItem(idOrStack, options)`. Textures use [TextureOptions](/options/texture-options/), which adds canvas sizing, source regions, and nine-slice borders. Every field is optional. Colors use RGB/ARGB hex strings, ARGB integers, or [Color](/models/color/) values and [ColorInput](/models/color-input/) tables. An option override applies only to this call.
+Options for `lh.drawItem(idOrStack, options)`. Textures use [TextureOptions](/options/texture-options/), which adds canvas sizing, source regions, and nine-slice borders. Every field is optional. Colors use RGB/ARGB hex strings or packed ARGB integers. See [Color](/models/color/) for the accepted formats. An option override applies only to this call.
 
 ## Fields
 
@@ -27,4 +27,4 @@ lh.drawTexture("minecraft:textures/item/compass_00.png", {
 })
 ```
 
-`drawItem()` renders only the item icon even when passed a stack. To show count, durability, or stack glint, use `lh.drawStack()` with [StackOptions](/options/stack-options/). See [Items, Texture, and Entities](/guides/icons-and-models/) for texture resources.
+`drawItem()` renders only the item icon even when passed a stack. To show count, durability, or stack glint, use `lh.drawStack()` with [StackOptions](/options/stack-options/). See [Textures](/basics/elements/#texture) for texture resources.

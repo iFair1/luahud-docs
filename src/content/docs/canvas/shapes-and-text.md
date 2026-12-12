@@ -5,7 +5,7 @@ sidebar:
   order: 20
 ---
 
-Select a [canvas](/canvas/getting-started/) before calling any shape function. All positions and sizes below use its local GUI units. Colors accept `"#RRGGBB"`, `"#AARRGGBB"`, ARGB integers, [Color](/models/color/) values, or [ColorInput](/models/color-input/) tables. All shape options support `opacity` from `0` to `1`, defaulting to `1`; it multiplies with canvas opacity and color alpha.
+Select a [canvas](/canvas/getting-started/) before calling any shape function. All positions and sizes below use its local GUI units. Colors accept RGB/ARGB hex strings or packed ARGB integers. See [Color](/models/color/) for the accepted formats. All shape options support `opacity` from `0` to `1`, defaulting to `1`; it multiplies with canvas opacity and color alpha.
 
 ## Shape functions
 
@@ -35,18 +35,18 @@ end)
 
 ## Measure before drawing
 
-`lh.measureText(value, options)` returns a [TextDimensions](/api/types/TextDimensions/) table with `width` and `height`. It works without selecting a canvas, converts the value to text, and excludes shadow. Its optional `scale` defaults to `1` and must be positive.
+[`lh.measureText(value, options)`](/api/#api-lh-measureText) returns two numbers in local GUI units, width followed by height. It works without selecting a canvas, converts the value to text, and excludes shadow. Its optional `scale` defaults to `1` and must be positive.
 
 Use the same scale when measuring and drawing:
 
 ```lua
 lh.on("tick", function()
     local label = "FPS: " .. lh.perf.fps
-    local size = lh.measureText(label, { scale = 1.5 })
+    local width, height = lh.measureText(label, { scale = 1.5 })
     lh.canvas({ width = 180, height = 32 })
     lh.draw(label, {
-        x = (180 - size.width) / 2,
-        y = (32 - size.height) / 2,
+        x = (180 - width) / 2,
+        y = (32 - height) / 2,
         scale = 1.5,
         shadow = false,
     })

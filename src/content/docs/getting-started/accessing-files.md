@@ -22,7 +22,7 @@ Click to **Open Folder** button on the screen, or find the `minecraft/config/lua
 **In this folder, there are 3 directories:**
 - `api`: This is where your api definitions are
 - `profiles`:  Your ordinary profiles are here
-- `system`: Here are the special profiles that LuaHUD uses itself. See more about [System Profiles](todo)
+- `system`: Here are the special profiles that LuaHUD uses itself.
 
 ---
 

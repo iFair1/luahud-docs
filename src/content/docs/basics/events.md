@@ -23,13 +23,13 @@ This code runs every tick, so our HUD finally updates 20 times a second.
 `"tick"` is more than enough for most things. You could also use `"render"`, if you want your HUD to update {your fps} times a second rather than 20.
 
 ## Read Event Payload
-Some events pass a value as the first argument of the callback. For example, `"item-pickup"` passes an [ItemStack](/api/models/item-stack).
+Some events pass a value as the first argument of the callback. For example, `"item-pickup"` passes an [ItemStack](/models/item-stack/).
 ```lua
 lh.on("item-pickup", function(stack)
     lh.drawln("Picked up " .. stack.count .. "x " .. stack.name)
 end)
 ```
-This callback runs when your player picks up an item. But the text on the screen until a new one redraws it. See [Sections](todo) and [Drawing Lifetime](todo) for more.
+This callback runs when your player picks up an item. But the text on the screen until a new one redraws it. See [Sections](/sections/sections/) and [Drawing Lifetime](/sections/drawing-lifetime/) for more.
 
 ## Intervals
 Use `lh.setInterval(count, event, callback)` to run a callback every `count` times of `event`.
